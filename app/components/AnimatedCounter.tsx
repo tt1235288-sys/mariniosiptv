@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { useInView } from 'motion/react';
+import { useMounted } from '@/hooks/use-mounted';
 
 export default function AnimatedCounter({ 
   value, 
@@ -17,13 +18,9 @@ export default function AnimatedCounter({
   duration?: number 
 }) {
   const [count, setCount] = useState(0); // Start at 0 for animation
-  const [mounted, setMounted] = useState(false); // Track client mount
+  const mounted = useMounted();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (isInView && mounted) {

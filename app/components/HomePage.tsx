@@ -40,7 +40,7 @@ import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import AnimatedCounter from './AnimatedCounter';
 import Image from 'next/image';
 import SocialShareBar from './SocialShareBar';
-import { blogPosts } from '@/lib/blog';
+import type { PostSummary } from '@/lib/blog';
 
 // SSR-compatible dynamic imports with stable layout wrappers
 const PricingSection = dynamic(() => import('./PricingSection'), {
@@ -73,7 +73,7 @@ const comparisonRows = [
   { feature: 'Devices at Once', us: '1, 2 or 3', cable: 'Extra fees per TV', usIcon: true },
 ];
 
-export default function HomePage() {
+export default function HomePage({ posts }: { posts: PostSummary[] }) {
   return (
     <div className="flex flex-col min-h-screen bg-slate-950 overflow-hidden">
       
@@ -580,16 +580,14 @@ export default function HomePage() {
         </FadeIn>
         
         <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-          {blogPosts.slice(0, 3).map((post) => {
-            const primaryKeyword = post.keywords?.[0] || 'IPTV';
-
+          {posts.map((post) => {
             return (
               <FadeInItem key={post.id} className="group flex flex-col">
                 {/* 1. Thumbnail container (NOT an <a> tag) */}
                 <div className="relative aspect-video rounded-3xl overflow-hidden mb-6 bg-slate-900 border border-white/10 shadow-lg group-hover:border-yellow-400/30 transition-colors duration-300">
                   <Image 
                     src={post.image} 
-                    alt={`Illustration for ${primaryKeyword}`} 
+                    alt={`Illustration for ${post.keyword}`} 
                     width={800} 
                     height={450} 
                     loading="lazy" 
@@ -611,17 +609,17 @@ export default function HomePage() {
 
                 {/* 3. Plain Text Excerpt */}
                 <p className="text-white/60 text-sm md:text-base mb-4 line-clamp-2 leading-relaxed flex-grow">
-                  {post.description || post.excerpt}
+                  {post.description}
                 </p>
                 
                 {/* 4. The ONLY link on the card: Short anchor (< 25 characters) */}
                 <div className="pt-2 mt-auto">
                   <Link 
                     href={`/blog/${post.slug}`} 
-                    aria-label={`Read ${primaryKeyword} Guide`}
+                    aria-label={`Read ${post.keyword} Guide`}
                     className="inline-flex items-center gap-2 text-sm font-bold text-yellow-400 uppercase tracking-widest group-hover:gap-3 transition-all"
                   >
-                    <span>Read {primaryKeyword} Guide</span>
+                    <span>Read {post.keyword} Guide</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>

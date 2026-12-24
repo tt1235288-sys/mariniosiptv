@@ -49,7 +49,7 @@ export default function DMCAPage() {
         <div className="prose prose-invert prose-yellow max-w-none">
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">1. Our Commitment to Copyright Law</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            {CONSTANTS.BRAND_NAME} ("{CONSTANTS.FOCUS_KEYWORD}", "we", "us", or "our") is committed to complying with 
+            {CONSTANTS.BRAND_NAME} (&quot;{CONSTANTS.FOCUS_KEYWORD}&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to complying with 
             the Digital Millennium Copyright Act (DMCA) and respecting the intellectual property rights of others. 
             We expect our users and service to do the same.
           </p>

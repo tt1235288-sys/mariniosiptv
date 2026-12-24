@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
 import { SITE_DESCRIPTION, catalogOffers } from '@/lib/plans';
 import { HOME_FAQS, faqSchema } from '@/lib/faqs';
+import { latestPosts } from '@/lib/blog';
 import HomePage from './components/HomePage';
 
 const baseUrl = `https://${CONSTANTS.DOMAIN}`;
@@ -58,7 +59,7 @@ export default function Page() {
       <JsonLd id="service-schema" data={serviceSchema} />
       <JsonLd id="faq-schema" data={faqSchema(HOME_FAQS)} />
       <JsonLd id="webpage-schema" data={webPageSchema} />
-      <HomePage />
+      <HomePage posts={latestPosts(3)} />
     </>
   );
 }

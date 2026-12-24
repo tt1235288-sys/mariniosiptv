@@ -1,8 +1,7 @@
-'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
-import { Home, ArrowLeft, Search, Tv, Film, Trophy, Users } from 'lucide-react';
+import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -10,13 +9,13 @@ export default function NotFound() {
       
       {/* Background Image with overlay - More visible now */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src="/img/error-404.webp"
-          alt={`${CONSTANTS?.FOCUS_KEYWORD || 'IPTV'} - Page Not Found Background`}
-          className="w-full h-full object-cover opacity-80"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format";
-          }}
+          alt={`${CONSTANTS.FOCUS_KEYWORD} - Page Not Found Background`}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-slate-950/60 to-black/80" />
       </div>

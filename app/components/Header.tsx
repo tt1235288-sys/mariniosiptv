@@ -37,9 +37,11 @@ export default function Header() {
   }, [isOpen]);
 
   // Close menu when route changes
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   const navLinks = [
     { name: 'Home', href: '/' },

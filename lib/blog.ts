@@ -2781,3 +2781,25 @@ export const blogPosts = [
 
 
 ];
+
+/** What a post card needs. Pass this to client components, never blogPosts: it holds every article's full text. */
+export type PostSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  image: string;
+  author: string;
+  keyword: string;
+};
+
+export const latestPosts = (count: number): PostSummary[] =>
+  blogPosts.slice(0, count).map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    title: post.title,
+    description: post.description || post.excerpt,
+    image: post.image,
+    author: post.author,
+    keyword: post.keywords?.[0] || 'IPTV',
+  }));

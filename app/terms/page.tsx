@@ -54,9 +54,9 @@ export default function TermsPage() {
           
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">1. Description of Service</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            {CONSTANTS.BRAND_NAME} ("{CONSTANTS.FOCUS_KEYWORD}", "we", "us", or "our") provides a digital streaming service 
+            {CONSTANTS.BRAND_NAME} (&quot;{CONSTANTS.FOCUS_KEYWORD}&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) provides a digital streaming service 
             that allows subscribers to access live television channels, video-on-demand content, and related features 
-            (the "Service"). The Service is intended for personal, non-commercial use only.
+            (the &quot;Service&quot;). The Service is intended for personal, non-commercial use only.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">2. Eligibility</h2>
@@ -197,7 +197,7 @@ export default function TermsPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">8. Disclaimer of Warranties</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. 
+            THE SERVICE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. 
             WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPLETELY SECURE.
           </p>
 
@@ -239,7 +239,7 @@ export default function TermsPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">12. Changes to Terms</h2>
           <p className="text-white/70 leading-relaxed mb-6">
             We reserve the right to modify these Terms at any time. We will notify users of material changes by posting the new 
-            Terms on this page and updating the "Last Updated" date. Your continued use of the Service after such changes 
+            Terms on this page and updating the &quot;Last Updated&quot; date. Your continued use of the Service after such changes 
             constitutes your acceptance of the new Terms.
           </p>
 

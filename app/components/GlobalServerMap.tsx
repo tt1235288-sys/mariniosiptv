@@ -1,7 +1,7 @@
 'use client';
 
 import { FadeIn } from './AnimatedSection';
-import { Cloud, Server, MapPin, Wifi } from 'lucide-react';
+import { MapPin, Wifi } from 'lucide-react';
 import { CONSTANTS } from '@/lib/seo';
 import {
   ComposableMap,
@@ -10,7 +10,8 @@ import {
   Marker,
   Line,
 } from 'react-simple-maps';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useMounted } from '@/hooks/use-mounted';
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
 
@@ -39,11 +40,7 @@ const hub: [number, number] = [10, 45];
 export default function GlobalServerMap() {
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
   const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   if (!mounted) {
     return (

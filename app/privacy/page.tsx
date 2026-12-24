@@ -204,7 +204,7 @@ export default function PrivacyPage() {
             After that, we may keep some information for legal compliance, fraud prevention and record-keeping.
           </p>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">8. Children's Privacy</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">8. Children&apos;s Privacy</h2>
           <p className="text-white/70 leading-relaxed mb-6">
             Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from minors. 
             If you believe a minor has provided us with personal information, please contact us immediately.
@@ -213,7 +213,7 @@ export default function PrivacyPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">9. Changes to This Privacy Policy</h2>
           <p className="text-white/70 leading-relaxed mb-6">
             We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy 
-            on this page and updating the "Last Updated" date. We encourage you to review this policy periodically.
+            on this page and updating the &quot;Last Updated&quot; date. We encourage you to review this policy periodically.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">10. Contact Us</h2>
