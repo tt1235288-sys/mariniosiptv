@@ -1,5 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import EmailContact from '../components/EmailContact';
 import { ShieldCheck, FileText, AlertCircle, CheckCircle, CreditCard, UserCheck, Ban, RefreshCw, Mail, Scale, BookOpen } from 'lucide-react';
 
 export const metadata = generateSEOMetadata('Terms of Service');
@@ -248,7 +249,7 @@ export default function TermsPage() {
           <ul className="space-y-2 mb-8">
             <li className="flex items-center gap-3 text-white/70">
               <Mail className="w-4 h-4 text-yellow-400" />
-              <span>Email: <a href="mailto:legal@mariniosiptv.vip" className="text-yellow-400 hover:text-yellow-300">legal@{CONSTANTS.DOMAIN}</a></span>
+              <span>Email: <EmailContact user="legal" topic="Terms of service" /></span>
             </li>
           </ul>
         </div>

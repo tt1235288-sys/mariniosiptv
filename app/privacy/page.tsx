@@ -1,5 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import EmailContact from '../components/EmailContact';
 import { ShieldCheck, Lock, Eye, Database, Mail, FileText, CheckCircle, AlertCircle, Server, Cookie, Users } from 'lucide-react';
 
 export const metadata = generateSEOMetadata('Privacy Policy');
@@ -199,7 +200,7 @@ export default function PrivacyPage() {
           <ul className="space-y-2 mb-8">
             <li className="flex items-center gap-3 text-white/70">
               <Mail className="w-4 h-4 text-yellow-400" />
-              <span>Email: <a href="mailto:privacy@mariniosiptv.vip" className="text-yellow-400 hover:text-yellow-300">privacy@{CONSTANTS.DOMAIN}</a></span>
+              <span>Email: <EmailContact user="privacy" topic="Privacy policy" /></span>
             </li>
           </ul>
         </div>

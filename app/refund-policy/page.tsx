@@ -1,5 +1,6 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import EmailContact from '../components/EmailContact';
 import { 
   RotateCcw, 
   ShieldCheck, 
@@ -143,7 +144,7 @@ export default function RefundPolicyPage() {
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "Send an email to support or open a customer support ticket.",
+              "Contact our support team using the details below.",
               "Include your Order ID or account email address.",
               "Provide a detailed description of the issue you encountered and steps you took to resolve it."
             ].map((item, idx) => (
@@ -166,7 +167,7 @@ export default function RefundPolicyPage() {
           <ul className="space-y-2 mb-8">
             <li className="flex items-center gap-3 text-white/70">
               <Mail className="w-4 h-4 text-yellow-400" />
-              <span>Email: <a href={`mailto:support@${CONSTANTS.DOMAIN}`} className="text-yellow-400 hover:text-yellow-300">support@{CONSTANTS.DOMAIN}</a></span>
+              <span>Email: <EmailContact user="support" topic="Refund policy" /></span>
             </li>
           </ul>
         </div>

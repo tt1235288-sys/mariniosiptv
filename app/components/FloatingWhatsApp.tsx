@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Send, X } from 'lucide-react';
+import { whatsappUrl } from '@/lib/contact';
 
 export default function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
@@ -71,13 +72,17 @@ export default function FloatingWhatsApp() {
   }, []);
 
   const sendToWhatsapp = () => {
-    if (!message.trim()) return;
+    const text = message.trim();
+    if (!text) return;
 
-    setChatHistory([...chatHistory, { sender: 'user', text: message, time: getCurrentTime() }]);
+    window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
 
-    const text = encodeURIComponent(message);
-    window.open(`https://support-tv.online/?text=${text}`, '_blank');
-
+    // Nothing is delivered from this page, so say what the visitor still has to do.
+    setChatHistory([
+      ...chatHistory,
+      { sender: 'user', text, time: getCurrentTime() },
+      { sender: 'support', text: 'Not sent yet: press Send in the WhatsApp tab that opened. If no tab opened, allow pop-ups and try again.', time: getCurrentTime() },
+    ]);
     setMessage('');
   };
 
@@ -206,6 +211,8 @@ export default function FloatingWhatsApp() {
             <input
               ref={inputRef}
               type="text"
+              aria-label="Type a message"
+              maxLength={1000}
               placeholder="Type a message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}

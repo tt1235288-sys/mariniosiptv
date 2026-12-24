@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CONSTANTS } from "@/lib/seo";
-import { Facebook, Instagram, Twitter } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -31,38 +30,11 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-sm text-white/50 max-w-md leading-relaxed mb-6">
+            <p className="text-sm text-white/50 max-w-md leading-relaxed">
               Experience the future of entertainment with{" "}
               <span className="font-bold text-yellow-400/80">{CONSTANTS.FOCUS_KEYWORD}</span>. 
               Delivering premium 4K streaming worldwide with 15,000+ channels and 60,000+ VODs.
             </p>
-
-            {/* Social Icons with Distinct Labels */}
-            <div className="flex items-center gap-3">
-              <a
-                href="#"
-                aria-label={`Follow ${CONSTANTS.FOCUS_KEYWORD} on Twitter X`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 transition-all duration-300"
-              >
-                <Twitter className="w-4 h-4 text-white/50 group-hover:text-slate-950 transition-colors" />
-              </a>
-
-              <a
-                href="#"
-                aria-label={`Follow ${CONSTANTS.FOCUS_KEYWORD} on Instagram Official`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 transition-all duration-300"
-              >
-                <Instagram className="w-4 h-4 text-white/50 group-hover:text-slate-950 transition-colors" />
-              </a>
-
-              <a
-                href="#"
-                aria-label={`Follow ${CONSTANTS.FOCUS_KEYWORD} on Facebook Page`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 transition-all duration-300"
-              >
-                <Facebook className="w-4 h-4 text-white/50 group-hover:text-slate-950 transition-colors" />
-              </a>
-            </div>
           </div>
 
           {/* Pages Navigation (Unique Anchor Texts) */}

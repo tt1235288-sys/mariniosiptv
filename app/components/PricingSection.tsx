@@ -3,35 +3,20 @@
 import { useState } from 'react';
 import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import { CheckCircle2, Zap, Crown, Star } from 'lucide-react';
+import { PLANS, DEVICE_OPTIONS, buildOrderMessage, type DeviceCount, type PlanMonths } from '@/lib/plans';
+import { whatsappUrl } from '@/lib/contact';
 
 export default function PricingSection() {
-  const [devices, setDevices] = useState<1 | 2 | 3>(1);
+  const [devices, setDevices] = useState<DeviceCount>(1);
 
-  const pricing = {
-    1: {
-      3: { total: 30, mo: (30 / 3).toFixed(2) },
-      6: { total: 50, mo: (50 / 6).toFixed(2) },
-      12: { total: 80, mo: (80 / 12).toFixed(2) },
-    },
-    2: {
-      3: { total: 50, mo: (50 / 3).toFixed(2) },
-      6: { total: 80, mo: (80 / 6).toFixed(2) },
-      12: { total: 120, mo: (120 / 12).toFixed(2) },
-    },
-    3: {
-      3: { total: 70, mo: (70 / 3).toFixed(2) },
-      6: { total: 105, mo: (105 / 6).toFixed(2) },
-      12: { total: 150, mo: (150 / 12).toFixed(2) },
-    }
+  const priceFor = (months: PlanMonths) => {
+    const total = PLANS[months].prices[devices];
+    return { total, mo: (total / months).toFixed(2) };
   };
 
-  const currentPricing = pricing[devices];
+  const currentPricing = { 3: priceFor(3), 6: priceFor(6), 12: priceFor(12) };
 
-  const handleWhatsAppRedirect = (months: number) => {
-    const message = `Hello, I am interested in your service to get a subscription for ${months} months.`;
-    const whatsappUrl = `http://support-tv.online/?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  };
+  const orderUrl = (months: PlanMonths) => whatsappUrl(buildOrderMessage(months, devices));
 
   return (
     <section 
@@ -58,12 +43,13 @@ export default function PricingSection() {
             <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest">Select Number of Devices</span>
           </div>
           <div className="inline-flex bg-slate-900 border border-white/10 rounded-full p-2 relative shadow-[0_0_30px_rgba(250,204,21,0.1)]">
-            {[1, 2, 3].map((d) => (
+            {DEVICE_OPTIONS.map((d) => (
               <button 
                 key={d}
                 type="button"
                 aria-label={`Select ${d} Device${d > 1 ? 's' : ''}`}
-                onClick={() => setDevices(d as 1|2|3)}
+                onClick={() => setDevices(d)}
+                aria-pressed={devices === d}
                 className={`px-6 md:px-8 py-2 md:py-3 rounded-full text-sm md:text-base font-black tracking-wider uppercase transition-all duration-300 ${
                   devices === d 
                     ? 'bg-yellow-400 text-slate-950 shadow-md transform scale-105' 
@@ -117,14 +103,15 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <button 
-              type="button"
+            <a
+              href={orderUrl(3)}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
               aria-label="Get 3 Months Starter IPTV Plan"
-              onClick={() => handleWhatsAppRedirect(3)}
-              className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white/80 font-bold hover:bg-white/10 hover:text-white transition-all text-center uppercase tracking-widest text-xs cursor-pointer"
+              className="block w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white/80 font-bold hover:bg-white/10 hover:text-white transition-all text-center uppercase tracking-widest text-xs"
             >
               Get 3-Month Plan
-            </button>
+            </a>
           </div>
         </FadeInItem>
 
@@ -170,14 +157,15 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <button 
-              type="button"
+            <a
+              href={orderUrl(12)}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
               aria-label="Get 12 Months Ultimate IPTV Plan"
-              onClick={() => handleWhatsAppRedirect(12)}
-              className="w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-950 font-black hover:from-yellow-400 hover:to-yellow-500 hover:scale-[1.02] transition-all text-center uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(250,204,21,0.3)] cursor-pointer"
+              className="block w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-950 font-black hover:from-yellow-400 hover:to-yellow-500 hover:scale-[1.02] transition-all text-center uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(250,204,21,0.3)]"
             >
               Get 12-Month Plan
-            </button>
+            </a>
           </div>
         </FadeInItem>
 
@@ -217,14 +205,15 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <button 
-              type="button"
+            <a
+              href={orderUrl(6)}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
               aria-label="Get 6 Months Value IPTV Plan"
-              onClick={() => handleWhatsAppRedirect(6)}
-              className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white/80 font-bold hover:bg-white/10 hover:text-white transition-all text-center uppercase tracking-widest text-xs cursor-pointer"
+              className="block w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white/80 font-bold hover:bg-white/10 hover:text-white transition-all text-center uppercase tracking-widest text-xs"
             >
               Get 6-Month Plan
-            </button>
+            </a>
           </div>
         </FadeInItem>
       </FadeInStagger>

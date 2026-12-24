@@ -258,7 +258,7 @@ export default function Home() {
               </div>
               <div>
                 <span className="font-black text-white text-xl block">24/7 Support</span>
-                <p className="text-white/50 text-sm">Live chat & email for {CONSTANTS.FOCUS_KEYWORD} customers</p>
+                <p className="text-white/50 text-sm">WhatsApp chat for {CONSTANTS.FOCUS_KEYWORD} customers</p>
               </div>
             </FadeInItem>
             <FadeInItem className="flex items-center gap-4">

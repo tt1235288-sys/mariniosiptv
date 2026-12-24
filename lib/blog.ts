@@ -831,7 +831,7 @@ export const blogPosts = [
     <p>Yes! <strong class="highlight">Marinios IPTV</strong> includes ABC, CBS, NBC, Fox, and CW affiliates nationwide, along with local news and weather channels for major cities.</p>
 
     <h3>Can I watch sports with Marinios IPTV?</h3>
-    <p>Yes! All major sports channels and PPV events are included at no extra cost. NFL, NBA, MLB, NHL, UFC, boxing, Premier League, Champions League, and more are all included. <a href="/sports" class="internal-link">Visit our sports page</a> for full details.</p>
+    <p>Yes! All major sports channels and PPV events are included at no extra cost. NFL, NBA, MLB, NHL, UFC, boxing, Premier League, Champions League, and more are all included.</p>
 
     <h3>Do I need a contract for Marinios IPTV?</h3>
     <p>No! <strong class="highlight">Marinios IPTV</strong> has no contracts or commitments. You can subscribe month-to-month or take advantage of our discounted annual plans. Cancel anytime.</p>
@@ -1213,7 +1213,7 @@ export const blogPosts = [
     <p>Yes, depending on your plan. The Starter plan supports 1 device simultaneously, Premium supports 2 devices, and Ultimate supports 3 devices simultaneously. You can install the app on unlimited devices.</p>
 
     <h3>Does Marinios IPTV include sports PPV events?</h3>
-    <p>Yes! All major sports PPV events are included at no additional cost. UFC, boxing, WWE, NFL, NBA, MLB, NHL, Premier League, Champions League, and more are all included in your subscription. Visit our <a href="/sports" class="internal-link">sports page</a> for full details.</p>
+    <p>Yes! All major sports PPV events are included at no additional cost. UFC, boxing, WWE, NFL, NBA, MLB, NHL, Premier League, Champions League, and more are all included in your subscription.</p>
 
     <h3>Do you offer a refund policy?</h3>
     <p>Yes, we offer a 7-day money-back guarantee on all plans. If you're not completely satisfied with <strong class="highlight">Marinios IPTV</strong> for any reason, contact our support team within 7 days for a full refund. No questions asked.</p>
@@ -1386,19 +1386,7 @@ export const blogPosts = [
       <p><strong>Step 5: Clean Up Storage Files</strong><br />Click <strong>Delete</strong> on the prompt inside the Downloader app, and select <strong>Delete</strong> again to confirm. This safely removes the temporary installation APK file, saving precious storage space on your Firestick.</p>
     </div>
 
-    <!-- YouTube Video: IPTV Smarters Pro Firestick Installation -->
-    <div class="youtube-embed">
-      <iframe 
-        src="https://www.youtube.com/embed/DexRIyQ07SU?rel=0&modestbranding=1" 
-        title="How to install IPTV Smarters Pro on Firestick using Downloader app APK installation guide"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-    <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">
-      📺 <a href="https://www.youtube.com/watch?v=DexRIyQ07SU" target="_blank" rel="noopener noreferrer" class="external-link">Watch on YouTube: IPTV Smarters Pro Firestick Installation</a>
-    </p>
+    <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">The video for this step is currently unavailable. Please follow the written instructions.</p>
 
     <h3>Step 3: Activate Your Marinios IPTV Subscription</h3>
 
@@ -1815,13 +1803,11 @@ export const blogPosts = [
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.5" style="margin-bottom: 0.75rem;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <h3>Exceptional Sports Coverage</h3>
         <p><strong class="highlight">Marinios IPTV</strong> particularly appeals to sports fans frustrated by fragmented broadcasting rights that force subscriptions to multiple services. The service consolidates sports content from numerous networks and countries into one platform, making it easier to follow multiple sports and leagues. All major sports PPV events are included at no extra cost.</p>
-        <a href="/sports" class="internal-link">See sports channels →</a>
       </div>
       <div class="feature-card">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.5" style="margin-bottom: 0.75rem;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
         <h3>4K Anti-Freeze Technology</h3>
         <p><strong class="highlight">Marinios IPTV</strong> offers streaming quality up to 4K, using adaptive bitrate technology that adjusts quality based on your internet speed to ensure a smooth viewing experience. The service uses robust server infrastructure with servers in multiple locations to minimize buffering and downtime.</p>
-        <a href="/technology" class="internal-link">Learn about our tech →</a>
       </div>
     </div>
 
@@ -1918,7 +1904,7 @@ export const blogPosts = [
 
     <div class="info-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" style="display: inline-block; margin-right: 0.75rem; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <strong>Pro Tip:</strong> Always use Xtream Codes API over M3U links for automatic EPG (Electronic Program Guide) updates and better playlist organization. For help with setup, visit our <a href="/faq" class="internal-link">FAQ page</a> for common troubleshooting tips.
+      <strong>Pro Tip:</strong> Always use Xtream Codes API over M3U links for automatic EPG (Electronic Program Guide) updates and better playlist organization. For help with setup, visit our <a href="/#faq" class="internal-link">FAQ page</a> for common troubleshooting tips.
     </div>
 
     <h2 id="performance">Marinios IPTV Performance: Streaming Quality and Reliability</h2>
@@ -2069,7 +2055,7 @@ export const blogPosts = [
 
     <div class="info-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" style="display: inline-block; margin-right: 0.75rem; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <strong>Still have questions?</strong> Our <a href="/contact" class="internal-link">24/7 support team</a> is ready to assist you via live chat or WhatsApp. You can also check our <a href="/faq" class="internal-link">FAQ section</a> for more information.
+      <strong>Still have questions?</strong> Our <a href="/contact" class="internal-link">24/7 support team</a> is ready to assist you via live chat or WhatsApp. You can also check our <a href="/#faq" class="internal-link">FAQ section</a> for more information.
     </div>
 
     <h2>Conclusion: Is Marinios IPTV Worth It in 2026?</h2>
@@ -2218,21 +2204,21 @@ export const blogPosts = [
         <h3>Amazon Fire TV Stick 4K Max</h3>
         <p><strong>Best Value & Most Popular</strong></p>
         <p>The Amazon Firestick is arguably the most popular device in the streaming community. It runs on a modified Android operating system (Fire OS), meaning it allows you to sideload third-party IPTV media players easily. The 4K Max version features Wi-Fi 6E support and a powerful processor, making it incredibly smooth when loading heavy channel playlists or vast video-on-demand (VOD) libraries.</p>
-        <a href="/setup#firestick" class="internal-link">Setup guide →</a>
+        <a href="/setup" class="internal-link">Setup guide →</a>
       </div>
       <div class="feature-card">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.5" style="margin-bottom: 0.75rem;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <h3>Nvidia Shield TV Pro</h3>
         <p><strong>Best Premium Performance</strong></p>
         <p>For power users, the Nvidia Shield TV Pro remains the undisputed king of streaming devices. It features advanced AI 4K upscaling, transforms lower-resolution live feeds into sharp images, and handles heavy IPTV applications without a single stutter. It also features a gigabit Ethernet port, ensuring a stable, hardwired connection.</p>
-        <a href="/setup#nvidia-shield" class="internal-link">Setup guide →</a>
+        <a href="/setup" class="internal-link">Setup guide →</a>
       </div>
       <div class="feature-card">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.5" style="margin-bottom: 0.75rem;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
         <h3>Apple TV 4K</h3>
         <p><strong>Best Ecosystem & Smooth UI</strong></p>
         <p>Apple TV offers a polished, ad-free user interface and incredibly fast navigation. While you cannot sideload unverified apps on tvOS, the Apple App Store features premium, highly optimized IPTV players like GSE Smart IPTV and tiviMate-alternatives that deliver an exceptional user experience.</p>
-        <a href="/setup#apple-tv" class="internal-link">Setup guide →</a>
+        <a href="/setup" class="internal-link">Setup guide →</a>
       </div>
     </div>
 
@@ -2277,19 +2263,7 @@ export const blogPosts = [
       <p><strong>Step 4: Enable Unknown Apps</strong><br />Press the back button once to return to the <strong>My Fire TV</strong> menu. Click on the newly revealed <strong>Developer Options</strong>. Select <strong>Install unknown apps</strong> (or Apps from Unknown Sources) and toggle the permission to <strong>ON</strong> for the Downloader app.</p>
     </div>
 
-    <!-- YouTube Video: Downloader App Installation -->
-    <div class="youtube-embed">
-      <iframe 
-        src="https://www.youtube.com/embed/DexRIyQ07SU?rel=0&modestbranding=1" 
-        title="How to install IPTV Smarters Pro on Firestick using Downloader app APK installation guide"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-    <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">
-      📺 <a href="https://www.youtube.com/watch?v=DexRIyQ07SU" target="_blank" rel="noopener noreferrer" class="external-link">Watch on YouTube: IPTV Smarters Pro Firestick Installation</a>
-    </p>
+    <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">The video for this step is currently unavailable. Please follow the written instructions.</p>
 
     <h3>Phase 2: How to Download and Install the App</h3>
 
@@ -2343,7 +2317,7 @@ export const blogPosts = [
 
     <div class="info-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" style="display: inline-block; margin-right: 0.75rem; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <strong>Pro Tip:</strong> Always use Xtream Codes API over M3U links for automatic EPG (Electronic Program Guide) updates and better playlist organization. Visit our <a href="/faq" class="internal-link">FAQ page</a> for more expert tips.
+      <strong>Pro Tip:</strong> Always use Xtream Codes API over M3U links for automatic EPG (Electronic Program Guide) updates and better playlist organization. Visit our <a href="/#faq" class="internal-link">FAQ page</a> for more expert tips.
     </div>
 
     <h2 id="pricing">4. Understanding Consumer Factors: Trials, Pricing, and Legality</h2>
@@ -2633,7 +2607,7 @@ export const blogPosts = [
       
       <div class="info-box">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" style="display: inline-block; margin-right: 0.75rem; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <strong>Need Help?</strong> If you encounter any issues during setup, our <a href="/contact" class="internal-link">24/7 support team</a> is ready to assist you via live chat or WhatsApp. You can also check our <a href="/faq" class="internal-link">FAQ section</a> for common troubleshooting tips.
+        <strong>Need Help?</strong> If you encounter any issues during setup, our <a href="/contact" class="internal-link">24/7 support team</a> is ready to assist you via live chat or WhatsApp. You can also check our <a href="/#faq" class="internal-link">FAQ section</a> for common troubleshooting tips.
       </div>
       
       <!-- IMAGE 4 OF 4 -->
@@ -2666,7 +2640,7 @@ export const blogPosts = [
       <h2>Frequently Asked Questions</h2>
       
       <h3>Is Marinios IPTV legal?</h3>
-      <p>Yes, Marinios IPTV operates as a legal IPTV service provider. We recommend using a VPN for privacy protection and to access geo-restricted content. Visit our <a href="/faq" class="internal-link">FAQ page</a> for more information.</p>
+      <p>Yes, Marinios IPTV operates as a legal IPTV service provider. We recommend using a VPN for privacy protection and to access geo-restricted content. Visit our <a href="/#faq" class="internal-link">FAQ page</a> for more information.</p>
       
       <h3>What internet speed do I need?</h3>
       <p>For optimal streaming, we recommend minimum 15 Mbps for HD content and 30 Mbps for 4K streaming. A wired ethernet connection provides the most stable experience. Check our <a href="/setup" class="internal-link">setup guide</a> for more details.</p>
@@ -2879,7 +2853,7 @@ export const blogPosts = [
         </table>
       </div>
       
-      <p><strong class="highlight">Marinios IPTV</strong> includes <strong>all major sports channels and PPV events at no extra cost</strong>. NFL, NBA, MLB, NHL, UFC, Boxing, WWE, Premier League, Champions League, Formula 1 - it's ALL included in your subscription. No hidden fees, no per-event charges. Learn more on our <a href="/sports" class="internal-link">sports page</a>.</p>
+      <p><strong class="highlight">Marinios IPTV</strong> includes <strong>all major sports channels and PPV events at no extra cost</strong>. NFL, NBA, MLB, NHL, UFC, Boxing, WWE, Premier League, Champions League, Formula 1 - it's ALL included in your subscription. No hidden fees, no per-event charges.</p>
       
       <h2 id="savings">The Ultimate Comparison: Marinios IPTV vs Everything Else</h2>
       

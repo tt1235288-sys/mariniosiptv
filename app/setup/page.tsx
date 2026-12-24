@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect, useMemo } from 'react';
+import { whatsappUrl } from '@/lib/contact';
 import { motion, useInView } from 'framer-motion';
 import { CONSTANTS } from '@/lib/seo';
 import Image from 'next/image';
@@ -8,7 +9,7 @@ import {
   MonitorSmartphone, Tv, Apple, Laptop, Sparkles, Lock, Zap,
   CheckCircle2, PlayCircle, ArrowRight, MessageCircle, Clock, Headphones, 
   Shield, Star, UserPlus, ShoppingBag, Download, Mail, Cpu, Search,
-  Smartphone as SmartphoneIcon, AlertCircle, X
+  Smartphone as SmartphoneIcon, AlertCircle
 } from 'lucide-react';
 import { FadeIn } from '../components/AnimatedSection';
 import Link from 'next/link';
@@ -351,25 +352,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
 
 export default function SetupPage() {
   const [activeDevice, setActiveDevice] = useState('firestick');
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const currentData = stepData[activeDevice as keyof typeof stepData];
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-
-  const closeVideo = () => {
-    setIsVideoOpen(false);
-    if (iframeRef.current) {
-      iframeRef.current.src = '';
-    }
-  };
-
-  const openVideo = () => {
-    setIsVideoOpen(true);
-    setTimeout(() => {
-      if (iframeRef.current) {
-        iframeRef.current.src = 'https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0';
-      }
-    }, 100);
-  };
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-950">
@@ -556,14 +539,7 @@ export default function SetupPage() {
               <PlayCircle className="w-8 h-8 text-yellow-400" />
             </div>
             <p className="text-xl font-bold text-white mb-2">Video Tutorial</p>
-            <p className="text-white/50 text-sm mb-4">Watch our step-by-step visual installation tutorial</p>
-            <button 
-              type="button"
-              onClick={openVideo}
-              className="inline-flex items-center gap-2 text-yellow-400 font-medium text-sm hover:gap-3 transition-all cursor-pointer"
-            >
-              Watch Video Tutorial <ArrowRight className="w-4 h-4" />
-            </button>
+            <p className="text-white/50 text-sm mb-4">The video tutorial is currently unavailable. Please follow the written steps above or ask us on WhatsApp.</p>
           </div>
 
           <div className="bg-gradient-to-br from-slate-900/50 to-slate-950/50 border border-white/10 rounded-2xl p-8 text-center hover:border-yellow-400/30 transition-all group">
@@ -574,7 +550,7 @@ export default function SetupPage() {
             <p className="text-white/50 text-sm mb-4">Get instant setup assistance from our technical support team</p>
 
             <a 
-              href="https://live-support.netlify.app/?text=Hello%2C%20I%20need%20help%20with%20setup"
+              href={whatsappUrl('Hello, I need help with setup.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-green-500 font-medium text-sm hover:gap-3 transition-all cursor-pointer"
@@ -590,41 +566,6 @@ export default function SetupPage() {
       <div className="max-w-4xl mx-auto px-4 mb-16">
         <SocialShareBar />
       </div>
-
-      {/* Video Modal */}
-      {isVideoOpen && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              closeVideo();
-            }
-          }}
-        >
-          <div className="relative w-full max-w-4xl mx-4">
-            <button 
-              type="button"
-              onClick={closeVideo}
-              className="absolute -top-12 right-0 text-white/60 hover:text-yellow-400 transition-colors cursor-pointer flex items-center gap-2 text-sm z-10"
-            >
-              <X className="w-5 h-5" /> Close Video
-            </button>
-            
-            <div className="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-2xl border border-yellow-400/30 bg-black">
-              <iframe
-                ref={iframeRef}
-                className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0&modestbranding=1"
-                title={`${CONSTANTS.BRAND_NAME} Setup Guide`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* FAQ Section */}
       <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-24">
