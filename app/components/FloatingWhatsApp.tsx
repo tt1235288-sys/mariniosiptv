@@ -157,7 +157,7 @@ export default function FloatingWhatsApp() {
               <GirlProfilePic />
               <div className="min-w-0">
                 <h3 className="font-bold text-sm sm:text-base truncate">WhatsApp Support</h3>
-                <p className="text-[10px] sm:text-xs opacity-90 truncate">Usually replies within minutes</p>
+                <p className="text-[10px] sm:text-xs opacity-90 truncate">Usually replies within 24 hours</p>
               </div>
             </div>
             <button

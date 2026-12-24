@@ -14,11 +14,9 @@ import {
   Clock,
   ArrowRight,
   Sparkles,
-  Award,
   Headphones,
   Zap,
   ShieldCheck,
-  Users,
   LifeBuoy
 } from 'lucide-react';
 import Link from 'next/link';
@@ -149,7 +147,8 @@ export default function ContactPage() {
                 <div className="mb-6 flex items-start gap-3 rounded-xl border border-yellow-400/30 bg-yellow-400/10 p-4">
                   <AlertCircle className="w-5 h-5 flex-shrink-0 text-yellow-400" />
                   <p className="text-sm text-white/70">
-                    Online message sending is currently unavailable on this website. The button below opens WhatsApp with your message filled in, and we only receive it after you press Send there.
+                    Online message sending is currently unavailable on this website. The button below opens WhatsApp with your message filled in, and we only receive it after you press Send there. The link passes through support-tv.online, as explained in our{' '}
+                    <Link href="/privacy#whatsapp" className="text-yellow-400 underline">Privacy Policy</Link>.
                   </p>
                 </div>
                 
@@ -337,23 +336,23 @@ export default function ContactPage() {
                 
                 {/* Trust Badges */}
                 <div className="pt-6 border-t border-white/10">
-                  <p className="text-white/40 text-xs uppercase tracking-wider font-bold mb-4">Trusted Service</p>
+                  <p className="text-white/40 text-xs uppercase tracking-wider font-bold mb-4">Support</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-white/5 rounded-xl p-3 text-center">
                       <Headphones className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
                       <p className="text-white/50 text-[10px] uppercase font-bold">24/7 Support</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
-                      <ShieldCheck className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">Secure</p>
+                      <LifeBuoy className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
+                      <p className="text-white/50 text-[10px] uppercase font-bold">Setup Help</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
                       <Zap className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">Fast Response</p>
+                      <p className="text-white/50 text-[10px] uppercase font-bold">Reply Within 24h</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
-                      <Users className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">20K+ Users</p>
+                      <MessageSquare className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
+                      <p className="text-white/50 text-[10px] uppercase font-bold">WhatsApp Chat</p>
                     </div>
                   </div>
                 </div>
@@ -379,22 +378,22 @@ export default function ContactPage() {
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
                   <Zap className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Fast Response</h4>
+                <h4 className="text-white font-bold text-sm">Response Time</h4>
                 <p className="text-white/40 text-xs">Within 24 hours</p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
                   <ShieldCheck className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Secure</h4>
-                <p className="text-white/40 text-xs">Encrypted communication</p>
+                <h4 className="text-white font-bold text-sm">Your Data</h4>
+                <p className="text-white/40 text-xs">See our <Link href="/privacy" className="underline hover:text-yellow-400">Privacy Policy</Link></p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
-                  <Award className="w-6 h-6 text-yellow-400" />
+                  <MessageSquare className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Trusted</h4>
-                <p className="text-white/40 text-xs">#1 Rated IPTV Service</p>
+                <h4 className="text-white font-bold text-sm">WhatsApp</h4>
+                <p className="text-white/40 text-xs">Orders and support in one chat</p>
               </div>
             </div>
           </div>

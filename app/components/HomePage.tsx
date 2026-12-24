@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
+import { CHANNEL_COUNT, REFUND_WINDOW_DAYS, VOD_COUNT, pricePerMonth, price } from '@/lib/plans';
 import { 
   PlayCircle, 
   ShieldCheck, 
@@ -11,7 +12,6 @@ import {
   Download, 
   CreditCard, 
   CheckCircle2, 
-  Star, 
   MonitorSmartphone, 
   Tv2, 
   Globe, 
@@ -19,10 +19,10 @@ import {
   ArrowRight, 
   Headphones, 
   Award, 
-  Lock, 
-  ThumbsUp, 
+  MessageCircle, 
+  RotateCcw, 
   Users, 
-  Server, 
+ 
   Film, 
   Trophy, 
   Calendar, 
@@ -31,7 +31,7 @@ import {
   Volume2, 
   Activity, 
   BarChart, 
-  Medal, 
+
   Settings, 
   LifeBuoy,
   Shield
@@ -55,9 +55,6 @@ const MovieSlider = dynamic(() => import('./MovieSlider'), {
   ),
 });
 
-const PartnerSlider = dynamic(() => import('./PartnerSlider'), {
-  loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
-});
 
 const GlobalServerMap = dynamic(() => import('./GlobalServerMap'), {
   loading: () => <div className="h-[400px] bg-slate-900 rounded-2xl animate-pulse max-w-7xl mx-auto" />,
@@ -66,6 +63,15 @@ const GlobalServerMap = dynamic(() => import('./GlobalServerMap'), {
 const FAQ = dynamic(() => import('./FAQ'), {
   loading: () => <div className="min-h-[400px] flex items-center justify-center"><div className="h-12 w-12 animate-spin rounded-full border-4 border-yellow-400 border-t-transparent" /></div>,
 });
+
+const comparisonRows = [
+  { feature: 'Cost per Month', us: `From ${pricePerMonth(12, 1)} (${price(12, 1)} prepaid for 12 months)`, cable: '$80-$150', highlight: true },
+  { feature: 'Billing', us: 'Prepaid, no contract', cable: '12-24 month commitment', usIcon: true },
+  { feature: 'Live Channels', us: CHANNEL_COUNT, cable: '100-300', highlight: true },
+  { feature: 'VOD Library', us: `${VOD_COUNT} movies & series`, cable: 'Limited or pay-per-view' },
+  { feature: '4K Streaming', us: 'On supported channels', cable: 'Rarely', usIcon: true },
+  { feature: 'Devices at Once', us: '1, 2 or 3', cable: 'Extra fees per TV', usIcon: true },
+];
 
 export default function HomePage() {
   return (
@@ -92,7 +98,7 @@ export default function HomePage() {
         <FadeIn className="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
           <div className="inline-flex items-center gap-2 bg-yellow-400/10 backdrop-blur-sm px-4 py-2 rounded-full border border-yellow-400/20 mb-6">
             <Award className="w-4 h-4 text-yellow-400" />
-            <span className="text-yellow-400 font-bold text-sm uppercase tracking-wider">#1 Rated IPTV Service 2026</span>
+            <span className="text-yellow-400 font-bold text-sm uppercase tracking-wider">Prepaid IPTV Plans 2026</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase text-white mb-6 drop-shadow-2xl">
@@ -101,7 +107,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg md:text-2xl text-white/80 max-w-3xl mb-6 font-medium drop-shadow-md leading-relaxed">
-            Welcome to <strong className="text-yellow-400">{CONSTANTS.FOCUS_KEYWORD}</strong> - The most reliable premium IPTV provider with 15,000+ live channels, 60,000+ VODs, and crystal-clear 4K streaming. Experience the ultimate entertainment solution for sports, movies, and TV series.
+            Welcome to <strong className="text-yellow-400">{CONSTANTS.FOCUS_KEYWORD}</strong>: {CHANNEL_COUNT} live channels and {VOD_COUNT} movies and series in up to 4K. Choose a prepaid plan for 1, 2 or 3 devices and order on WhatsApp.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full">
@@ -123,17 +129,13 @@ export default function HomePage() {
 
           <div className="mt-16 flex flex-wrap justify-center gap-6 sm:gap-8 text-sm text-yellow-400 font-bold uppercase tracking-widest backdrop-blur-sm bg-white/5 px-8 py-4 rounded-3xl border border-white/10">
             <span className="flex items-center gap-2"><Zap className="w-5 h-5" /> 4K Quality</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="w-5 h-5" /> 99.9% Uptime</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="w-5 h-5" /> Prepaid, No Contract</span>
             <span className="flex items-center gap-2"><Activity className="w-5 h-5" /> Anti-Freeze Tech</span>
             <span className="flex items-center gap-2"><Headphones className="w-5 h-5" /> 24/7 Support</span>
           </div>
         </FadeIn>
       </section>
 
-      {/* Partner Slider Section */}
-      <div className="min-h-[128px]">
-        <PartnerSlider />
-      </div>
 
       {/* 3-Step Setup Section */}
       <section className="py-32 bg-gradient-to-b from-slate-900 to-slate-950 border-y border-white/5 relative overflow-hidden">
@@ -143,7 +145,7 @@ export default function HomePage() {
             <div className="flex flex-col items-center justify-center text-center max-w-3xl mx-auto mb-20">
               <span className="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-4">Quick Start Guide</span>
               <h2 className="text-4xl md:text-6xl font-black text-white tracking-tight uppercase">START STREAMING IN <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-600">3 EASY STEPS</span></h2>
-              <p className="text-white/60 text-lg mt-6 max-w-2xl mx-auto">Getting started with {CONSTANTS.FOCUS_KEYWORD} takes just minutes. Follow our simple three-step process and begin watching immediately.</p>
+              <p className="text-white/60 text-lg mt-6 max-w-2xl mx-auto">Getting started with {CONSTANTS.FOCUS_KEYWORD} takes three steps: order, install a player app, and log in.</p>
             </div>
           </FadeIn>
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
@@ -155,7 +157,7 @@ export default function HomePage() {
                 <CreditCard className="w-10 h-10 text-white/50 group-hover:text-yellow-400 transition-colors" />
               </div>
               <p className="text-2xl font-black text-white mb-4 tracking-wide uppercase">Choose Your Plan</p>
-              <p className="text-white/60 text-lg leading-relaxed max-w-xs">Select the package that fits your entertainment needs with {CONSTANTS.FOCUS_KEYWORD}. All plans include instant email activation.</p>
+              <p className="text-white/60 text-lg leading-relaxed max-w-xs">Pick a duration and number of devices, then send the prepared order message on WhatsApp. We send your login details there once payment is confirmed.</p>
             </FadeInItem>
 
             <FadeInItem className="relative flex flex-col items-center text-center z-10 group">
@@ -174,7 +176,7 @@ export default function HomePage() {
                 <Tv2 className="w-10 h-10 text-white/50 group-hover:text-yellow-400 transition-colors" />
               </div>
               <p className="text-2xl font-black text-white mb-4 tracking-wide uppercase">Enjoy Premium Content</p>
-              <p className="text-white/60 text-lg leading-relaxed max-w-xs">Start watching 15,000+ live channels and 60,000+ VODs instantly with {CONSTANTS.FOCUS_KEYWORD}.</p>
+              <p className="text-white/60 text-lg leading-relaxed max-w-xs">Log in and browse {CHANNEL_COUNT} live channels and {VOD_COUNT} movies and series with {CONSTANTS.FOCUS_KEYWORD}.</p>
             </FadeInItem>
           </FadeInStagger>
         </div>
@@ -186,13 +188,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4 uppercase tracking-tight"><span className="text-yellow-400">{CONSTANTS.FOCUS_KEYWORD}</span> By The Numbers</h2>
-            <p className="text-white/60 mt-4">Real statistics that prove why {CONSTANTS.FOCUS_KEYWORD} is the industry leader in IPTV entertainment</p>
+            <p className="text-white/60 mt-4">What every {CONSTANTS.FOCUS_KEYWORD} subscription includes</p>
           </FadeIn>
           <FadeInStagger className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
             <FadeInItem className="flex flex-col items-center">
-              <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={20} suffix="K+" /></span>
-              <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest mt-2">Happy Subscribers</span>
-              <p className="text-white/40 text-xs mt-1">Verified Active Users</p>
+              <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={3} suffix="" /></span>
+              <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest mt-2">Devices at Once</span>
+              <p className="text-white/40 text-xs mt-1">Choose 1, 2 or 3 per Plan</p>
             </FadeInItem>
             <FadeInItem className="flex flex-col items-center">
               <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={15} suffix="K+" /></span>
@@ -202,12 +204,12 @@ export default function HomePage() {
             <FadeInItem className="flex flex-col items-center">
               <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={60} suffix="K+" /></span>
               <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest mt-2">Movies & Series</span>
-              <p className="text-white/40 text-xs mt-1">Updated Daily Library</p>
+              <p className="text-white/40 text-xs mt-1">On-Demand Library</p>
             </FadeInItem>
             <FadeInItem className="flex flex-col items-center">
-              <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={99.9} decimals={1} suffix="%" /></span>
-              <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest mt-2">Server Uptime</span>
-              <p className="text-white/40 text-xs mt-1">SLA Guaranteed Uptime</p>
+              <span className="text-5xl md:text-7xl font-black text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><AnimatedCounter value={12} suffix="" /></span>
+              <span className="text-sm text-yellow-400 font-bold uppercase tracking-widest mt-2">Months Maximum</span>
+              <p className="text-white/40 text-xs mt-1">3, 6 or 12-Month Plans</p>
             </FadeInItem>
           </FadeInStagger>
         </div>
@@ -236,20 +238,20 @@ export default function HomePage() {
           <FadeInStagger className="flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
             <FadeInItem className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-yellow-400/20 flex items-center justify-center shrink-0">
-                <Lock className="w-8 h-8 text-yellow-400" />
+                <MessageCircle className="w-8 h-8 text-yellow-400" />
               </div>
               <div>
-                <span className="font-black text-white text-xl block">Secure Payments</span>
-                <p className="text-white/50 text-sm">100% encrypted checkout with {CONSTANTS.FOCUS_KEYWORD}</p>
+                <span className="font-black text-white text-xl block">Order on WhatsApp</span>
+                <p className="text-white/50 text-sm">Confirm the total before you pay</p>
               </div>
             </FadeInItem>
             <FadeInItem className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-yellow-400/20 flex items-center justify-center shrink-0">
-                <ThumbsUp className="w-8 h-8 text-yellow-400" />
+                <RotateCcw className="w-8 h-8 text-yellow-400" />
               </div>
               <div>
-                <span className="font-black text-white text-xl block">7-Day Money-Back</span>
-                <p className="text-white/50 text-sm">Risk-free trial period with {CONSTANTS.FOCUS_KEYWORD}</p>
+                <span className="font-black text-white text-xl block">{REFUND_WINDOW_DAYS}-Day Refund Window</span>
+                <p className="text-white/50 text-sm">See the <Link href="/refund-policy" className="underline hover:text-yellow-400">Refund Policy</Link> for what qualifies</p>
               </div>
             </FadeInItem>
             <FadeInItem className="flex items-center gap-4">
@@ -263,11 +265,11 @@ export default function HomePage() {
             </FadeInItem>
             <FadeInItem className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-yellow-400/20 flex items-center justify-center shrink-0">
-                <Medal className="w-8 h-8 text-yellow-400" />
+                <CreditCard className="w-8 h-8 text-yellow-400" />
               </div>
               <div>
-                <span className="font-black text-white text-xl block">#1 Rated IPTV</span>
-                <p className="text-white/50 text-sm">{CONSTANTS.FOCUS_KEYWORD} trusted by thousands</p>
+                <span className="font-black text-white text-xl block">Prepaid Plans</span>
+                <p className="text-white/50 text-sm">One payment, no automatic renewal</p>
               </div>
             </FadeInItem>
           </FadeInStagger>
@@ -284,16 +286,16 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-30 pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0p0v30H0z' fill='none'/%3E%3Ccircle cx='15' cy='15' r='1' fill='%23facc15' fill-opacity='0.3'/%3E%3C/svg%3E")` }} />
         <FadeIn className="text-center mb-16 relative z-10">
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">Why <span className="text-yellow-400">{CONSTANTS.FOCUS_KEYWORD}</span> Is The Best IPTV Choice</h2>
-          <p className="text-white/60 text-lg max-w-3xl mx-auto">Thousands of customers have switched to our IPTV service. Here is why {CONSTANTS.FOCUS_KEYWORD} outperforms traditional cable and other providers.</p>
+          <p className="text-white/60 text-lg max-w-3xl mx-auto">Here is what you get with {CONSTANTS.FOCUS_KEYWORD}.</p>
         </FadeIn>
         <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           {[
             { icon: Database, title: "Massive Content Library", desc: `${CONSTANTS.FOCUS_KEYWORD} offers 15,000+ live channels including sports, news, entertainment, kids, and international programming plus 60,000+ movies and series on demand.` },
-            { icon: Activity, title: "Anti-Freeze Technology", desc: `Our proprietary streaming technology eliminates buffering and freezing with ${CONSTANTS.FOCUS_KEYWORD}. Watch your favorite content without interruptions, even during peak hours.` },
-            { icon: Server, title: "Global Server Network", desc: `With servers across 100+ countries, ${CONSTANTS.FOCUS_KEYWORD} delivers low-latency streaming no matter where you are.` },
+            { icon: Activity, title: "Anti-Freeze Technology", desc: `${CONSTANTS.FOCUS_KEYWORD} streams are optimized to reduce buffering and freezing. Results also depend on your internet connection and device.` },
+            { icon: Globe, title: "International Channels", desc: `${CONSTANTS.FOCUS_KEYWORD} includes local, regional and international programming.` },
             { icon: Trophy, title: "Premium Sports Coverage", desc: `Get all PPV events, football leagues, UFC, boxing, NBA, NFL, NHL, and more with ${CONSTANTS.FOCUS_KEYWORD}. Never miss a game.` },
             { icon: Calendar, title: "24/7 EPG Guide", desc: `Our Electronic Program Guide keeps you informed about what's playing now and next across all ${CONSTANTS.FOCUS_KEYWORD} channels.` },
-            { icon: Users, title: "Multi-Screen Support", desc: `Watch ${CONSTANTS.FOCUS_KEYWORD} on multiple devices simultaneously. Perfect for families with different viewing preferences.` }
+            { icon: Users, title: "Multi-Screen Support", desc: `Watch ${CONSTANTS.FOCUS_KEYWORD} on 1, 2 or 3 devices at the same time, depending on the plan you choose.` }
           ].map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -399,10 +401,10 @@ export default function HomePage() {
               </div>
               <Link 
                 href="/pricing" 
-                aria-label="Start Your 4K Streaming Trial"
+                aria-label="See 4K Streaming Plans"
                 className="mt-8 inline-flex rounded-full bg-yellow-400 px-8 py-4 text-sm font-black uppercase tracking-widest text-slate-950 shadow-xl transition hover:scale-105 hover:bg-yellow-300"
               >
-                Start 4K Streaming Trial
+                See 4K Streaming Plans
               </Link>
             </FadeIn>
           </div>
@@ -479,7 +481,7 @@ export default function HomePage() {
               <span className="text-yellow-400 font-bold text-sm uppercase tracking-wider">Comparison</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">{CONSTANTS.FOCUS_KEYWORD} vs Traditional Cable</h2>
-            <p className="text-white/60 text-lg max-w-3xl mx-auto">See why thousands are cutting the cord and switching to {CONSTANTS.FOCUS_KEYWORD}, the smarter, more affordable IPTV solution.</p>
+            <p className="text-white/60 text-lg max-w-3xl mx-auto">How a prepaid {CONSTANTS.FOCUS_KEYWORD} plan compares with a typical cable package.</p>
           </FadeIn>
 
           {/* Desktop Table */}
@@ -490,16 +492,7 @@ export default function HomePage() {
                 <div className="p-6 border-b border-r border-white/10 bg-gradient-to-r from-yellow-400/10 to-transparent"><span className="text-xl font-bold text-yellow-400 block">{CONSTANTS.FOCUS_KEYWORD}</span></div>
                 <div className="p-6 border-b border-white/10"><span className="text-xl font-bold text-white/40 block">Traditional Cable</span></div>
                 
-                {[
-                  { feature: "Monthly Cost", us: "Starting at $15/month", cable: "$80-$150 per month", highlight: true },
-                  { feature: "Contract Required", us: "No contract", cable: "12-24 month commitment", usIcon: true },
-                  { feature: "Live Channels", us: "15,000+", cable: "100-300", highlight: true },
-                  { feature: "VOD Library", us: "60,000+ movies & series", cable: "Limited or pay-per-view" },
-                  { feature: "4K Streaming", us: "Yes", cable: "Rarely", usIcon: true },
-                  { feature: "Multi-device Support", us: "Unlimited devices", cable: "Extra fees per TV", usIcon: true },
-                  { feature: "Sports PPV Included", us: "All included", cable: "Extra $50-$100 per event", usIcon: true },
-                  { feature: "Global Channels", us: "100+ countries", cable: "Local only", highlight: true }
-                ].map((row, idx) => (
+                {comparisonRows.map((row, idx) => (
                   <div key={idx} className="grid grid-cols-3 gap-0 contents">
                     <div className={`p-6 border-r border-white/5 ${idx % 2 === 0 ? 'bg-white/5' : ''}`}><span className="text-white/80 font-medium">{row.feature}</span></div>
                     <div className={`p-6 border-r border-white/5 ${idx % 2 === 0 ? 'bg-white/5' : ''}`}>
@@ -518,16 +511,7 @@ export default function HomePage() {
 
           {/* Mobile Cards */}
           <div className="md:hidden space-y-6">
-            {[
-              { feature: "Monthly Cost", us: "Starting at $15/month", cable: "$80-$150/month" },
-              { feature: "Contract Required", us: "No contract", cable: "12-24 month commitment" },
-              { feature: "Live Channels", us: "15,000+", cable: "100-300" },
-              { feature: "VOD Library", us: "60,000+ movies & series", cable: "Limited" },
-              { feature: "4K Streaming", us: "Yes", cable: "Rarely" },
-              { feature: "Multi-device", us: "Unlimited", cable: "Extra fees" },
-              { feature: "Sports PPV", us: "All included", cable: "Extra $50-100" },
-              { feature: "Global Channels", us: "100+ countries", cable: "Local only" }
-            ].map((row, idx) => (
+            {comparisonRows.map((row, idx) => (
               <div key={idx} className="bg-gradient-to-br from-slate-900/80 to-slate-950/80 backdrop-blur-sm rounded-2xl border border-white/10 p-6">
                 <div className="text-center mb-4"><span className="text-white/60 text-sm uppercase tracking-wider">{row.feature}</span></div>
                 <div className="flex justify-between items-center">
@@ -537,37 +521,11 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <FadeIn className="text-center mt-8"><p className="text-white/50 text-sm">* {CONSTANTS.FOCUS_KEYWORD} offers the best value in IPTV entertainment. No hidden fees, no surprises.</p></FadeIn>
+          <FadeIn className="text-center mt-8"><p className="text-white/50 text-sm">* Plans are paid upfront. The cost per month is the plan price divided by its months. Cable figures are typical ranges and vary by provider.</p></FadeIn>
         </div>
       </section>
 
       <SocialShareBar/>
-
-      {/* Testimonials */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeIn className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">Trusted by <span className="text-yellow-400">20,000+</span> Customers</h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">Join thousands of satisfied subscribers who have transformed their TV experience with {CONSTANTS.FOCUS_KEYWORD}.</p>
-        </FadeIn>
-        <FadeInStagger className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { name: "Michael Thompson", rating: 5, text: `I've tried several IPTV services, but ${CONSTANTS.FOCUS_KEYWORD} is by far the best. The 4K quality is incredible, and I never experience buffering.`, role: "Sports Fan" },
-            { name: "Sarah Johnson", rating: 5, text: `Finally cut the cord with my cable company. ${CONSTANTS.FOCUS_KEYWORD} has all the channels my family watches plus thousands more.`, role: "Mother of 3" },
-            { name: "David Chen", rating: 5, text: `The international channel selection is amazing. ${CONSTANTS.FOCUS_KEYWORD} is the best IPTV provider I've found.`, role: "Expat" }
-          ].map((testimonial, idx) => (
-            <FadeInItem key={idx} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-yellow-400/30 transition-all">
-              <div className="flex gap-1 mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />)}
-              </div>
-              <p className="text-white/80 leading-relaxed mb-6 italic">"{testimonial.text}"</p>
-              <div className="border-t border-white/10 pt-4">
-                <span className="font-bold text-white block">{testimonial.name}</span>
-                <p className="text-yellow-400 text-sm">{testimonial.role}</p>
-              </div>
-            </FadeInItem>
-          ))}
-        </FadeInStagger>
-      </section>
 
       {/* Device Support */}
       <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full relative">
@@ -703,13 +661,13 @@ export default function HomePage() {
                 Upgrade Your <span className="block bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">Entertainment Experience</span>
               </h2>
               <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-white/70 md:text-lg">
-                Stream live TV channels, premium sports, movies, and series in HD and 4K with {CONSTANTS.FOCUS_KEYWORD}. Fast activation, smooth playback, and support for all popular devices.
+                Stream live TV channels, premium sports, movies, and series in HD and 4K with {CONSTANTS.FOCUS_KEYWORD}. Prepaid plans for 1 to 3 devices, with setup help on WhatsApp.
               </p>
               <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {[
-                  ['20K+', 'Live Channels'],
+                  [CHANNEL_COUNT, 'Live Channels'],
                   ['4K', 'Ultra HD'],
-                  ['99.9%', 'Uptime'],
+                  [`From ${price(3, 1)}`, 'Prepaid'],
                   ['24/7', 'Support'],
                 ].map(([value, label]) => (
                   <div key={label} className="rounded-2xl border border-white/10 bg-black/45 p-4 backdrop-blur-md">
@@ -734,7 +692,7 @@ export default function HomePage() {
                   <Settings className="h-5 w-5" />Device Setup Guide
                 </Link>
               </div>
-              <p className="mt-8 text-sm font-medium text-white/50">Trusted worldwide • Secure payments • Fast activation</p>
+              <p className="mt-8 text-sm font-medium text-white/50">Prepaid plans • No automatic renewal • Order on WhatsApp</p>
             </FadeIn>
           </div>
         </div>

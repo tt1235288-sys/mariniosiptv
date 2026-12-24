@@ -1,4 +1,5 @@
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, LEGAL_LAST_UPDATED, generateSEOMetadata } from '@/lib/seo';
+import { PREPAID_SUMMARY, REFUND_WINDOW_DAYS } from '@/lib/plans';
 import Link from 'next/link';
 import EmailContact from '../components/EmailContact';
 import { 
@@ -26,16 +27,16 @@ export default function RefundPolicyPage() {
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <div className="inline-flex items-center gap-2 bg-yellow-400/10 backdrop-blur-sm px-4 py-2 rounded-full border border-yellow-400/20 mb-6">
             <RotateCcw className="w-4 h-4 text-yellow-400" />
-            <span className="text-yellow-400 font-bold text-sm uppercase tracking-wider">Hassle-Free Guarantee</span>
+            <span className="text-yellow-400 font-bold text-sm uppercase tracking-wider">Billing & Refunds</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight mb-6">
             Refund <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">Policy</span>
           </h1>
           <p className="text-xl text-white/60 max-w-2xl mx-auto">
-            At {CONSTANTS.BRAND_NAME}, we want you to be completely satisfied with your service. Learn about our refund rules and eligibility criteria.
+            How billing works at {CONSTANTS.BRAND_NAME}, which refund requests qualify and how to make one.
           </p>
           <p className="text-sm text-white/40 mt-4">
-            Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            Last Updated: {LEGAL_LAST_UPDATED}
           </p>
         </div>
       </section>
@@ -53,7 +54,7 @@ export default function RefundPolicyPage() {
             </div>
             <div>
               <p className="text-white/80 text-sm leading-relaxed">
-                <strong className="text-yellow-400">Money-Back Guarantee:</strong> We offer a 7-day satisfaction guarantee for all new subscription plans. If you encounter technical issues that we cannot resolve, you are eligible for a full refund.
+                <strong className="text-yellow-400">In short:</strong> {PREPAID_SUMMARY} You can request a refund within {REFUND_WINDOW_DAYS} days of purchase, and section 2 lists the conditions.
               </p>
             </div>
           </div>
@@ -63,16 +64,16 @@ export default function RefundPolicyPage() {
           
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">1. Overview</h2>
           <p className="text-white/70 leading-relaxed mb-4">
-            We strive to ensure our customers are entirely satisfied with {CONSTANTS.FOCUS_KEYWORD}. Before requesting a refund, please contact our support team to help resolve any technical or setup difficulties you may be facing.
+            This policy applies to every {CONSTANTS.FOCUS_KEYWORD} plan. Before requesting a refund, please contact our support team so we can try to resolve any technical or setup problem.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">2. Eligibility for a Refund</h2>
           <p className="text-white/70 leading-relaxed mb-4">
-            You may be eligible for a full or partial refund under the following conditions:
+            You may be eligible for a full or partial refund if you ask within {REFUND_WINDOW_DAYS} days of your purchase date and at least one of these applies:
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "The refund request is submitted within 7 days of your initial purchase date.",
+
               "Our support team was unable to resolve severe technical issues preventing you from accessing the service.",
               "You were double-charged due to a payment processing or billing error.",
               "The service remained completely inaccessible for an extended period due to server downtime on our end."
@@ -93,7 +94,7 @@ export default function RefundPolicyPage() {
               </div>
               <div>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  <strong className="text-yellow-400">7-Day Window:</strong> Refund requests made after 7 days from the initial purchase date are non-refundable. Please test your setup thoroughly during the first week.
+                  <strong className="text-yellow-400">{REFUND_WINDOW_DAYS}-Day Window:</strong> We do not refund requests made more than {REFUND_WINDOW_DAYS} days after the purchase date. Please test your setup during the first week.
                 </p>
               </div>
             </div>
@@ -105,11 +106,11 @@ export default function RefundPolicyPage() {
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "The 7-day money-back guarantee window has expired.",
+              `More than ${REFUND_WINDOW_DAYS} days have passed since your purchase date.`,
               "Your internet connection speed, ISP throttling, or local network hardware is causing buffering or streaming delays.",
               "You decided to cancel simply because you changed your mind or no longer wish to use the service.",
               "Violations of our Terms of Service resulted in account suspension or termination.",
-              "Third-party app or device incompatibility that was not verified using a trial prior to purchasing."
+              "Third-party app or device incompatibility that was not checked with us before purchasing."
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
                 <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
@@ -118,9 +119,9 @@ export default function RefundPolicyPage() {
             ))}
           </ul>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">4. Subscriptions & Automatic Renewals</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">4. Prepaid Plans & Renewals</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            You can cancel your recurring subscription at any time prior to your next billing cycle to prevent future charges. Renewal charges are non-refundable once processed unless a technical error occurred during billing.
+            {PREPAID_SUMMARY} When your plan ends, access stops and you are not charged again, so there is nothing to cancel. To continue, place a new order.
           </p>
 
           <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-6 my-6">
@@ -145,7 +146,7 @@ export default function RefundPolicyPage() {
           <ul className="space-y-3 mb-6">
             {[
               "Contact our support team using the details below.",
-              "Include your Order ID or account email address.",
+              "Tell us which plan you bought, your purchase date and the WhatsApp number you ordered from.",
               "Provide a detailed description of the issue you encountered and steps you took to resolve it."
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">

@@ -1,5 +1,6 @@
 import { blogPosts } from '@/lib/blog';
 import { CONSTANTS } from '@/lib/seo';
+import { SITE_DESCRIPTION } from '@/lib/plans';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -274,10 +275,10 @@ export default async function BlogPostPage({ params }: Props) {
             <span className="text-yellow-400 font-bold text-[10px] md:text-xs uppercase tracking-wider">Premium Entertainment</span>
           </div>
           <p className="text-xl md:text-2xl font-black text-white mb-2 md:mb-3">
-            Ready for Buffer-Free 4K Streaming?
+            Compare {CONSTANTS.BRAND_NAME} Plans
           </p>
           <p className="text-white/60 text-sm md:text-base max-w-md mx-auto mb-6">
-            Get instant access to over 15,000 live channels and 60,000+ movies on all your devices.
+            {SITE_DESCRIPTION}
           </p>
           <div className="flex flex-wrap gap-3 md:gap-4 justify-center">
             <Link 
@@ -297,8 +298,8 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 text-white/30 text-[10px] md:text-xs uppercase tracking-wider">
             <span className="flex items-center gap-1.5 md:gap-2"><Zap className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-400/50" /> 4K Ultra HD</span>
-            <span className="flex items-center gap-1.5 md:gap-2"><ShieldCheck className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-400/50" /> 99.9% Uptime</span>
-            <span className="flex items-center gap-1.5 md:gap-2"><Headphones className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-400/50" /> 24/7 Live Support</span>
+            <span className="flex items-center gap-1.5 md:gap-2"><ShieldCheck className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-400/50" /> Prepaid Plans</span>
+            <span className="flex items-center gap-1.5 md:gap-2"><Headphones className="w-3 h-3 md:w-3.5 md:h-3.5 text-yellow-400/50" /> 24/7 WhatsApp Support</span>
           </div>
           <p className="text-center text-white/30 text-[10px] md:text-xs mt-4 md:mt-6">
             © 2026 {CONSTANTS.BRAND_NAME}. All rights reserved.

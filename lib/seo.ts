@@ -4,6 +4,9 @@ const DOMAIN = 'www.mariniosiptv.vip';
 const FOCUS_KEYWORD = 'Marinios IPTV';
 const BRAND_NAME = 'Marinios IPTV';
 
+// Shown on the Terms, Privacy and Refund pages. Change it when the wording of any of them changes.
+export const LEGAL_LAST_UPDATED = 'December 24, 2026';
+
 // Real pixel size of public/img/structer.png. Update both if the image is replaced.
 export const SHARE_IMAGE = {
   url: `https://${DOMAIN}/img/structer.png`,

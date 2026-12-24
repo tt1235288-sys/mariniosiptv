@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CONSTANTS } from "@/lib/seo";
+import { CHANNEL_COUNT, VOD_COUNT } from "@/lib/plans";
+import { CookieSettingsButton } from "./AnalyticsConsent";
 
 export default function Footer() {
   return (
@@ -31,9 +33,9 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-white/50 max-w-md leading-relaxed">
-              Experience the future of entertainment with{" "}
+              Prepaid streaming plans from{" "}
               <span className="font-bold text-yellow-400/80">{CONSTANTS.FOCUS_KEYWORD}</span>. 
-              Delivering premium 4K streaming worldwide with 15,000+ channels and 60,000+ VODs.
+              {CHANNEL_COUNT} live channels and {VOD_COUNT} movies and series in up to 4K.
             </p>
           </div>
 
@@ -62,39 +64,19 @@ export default function Footer() {
               <li><Link href="/about" className="text-white/50 hover:text-yellow-400 transition-colors">About Us</Link></li>
               <li><Link href="/refund-policy" className="text-white/50 hover:text-yellow-400 transition-colors">Refund Policy</Link></li>
               <li><Link href="/dmca" className="text-white/50 hover:text-yellow-400 transition-colors">DMCA Policy</Link></li>
+              <li><CookieSettingsButton className="text-white/50 hover:text-yellow-400 transition-colors cursor-pointer" /></li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar with Stable Image Containers */}
+      {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-xs text-white/40">
           © {new Date().getFullYear()} {CONSTANTS.BRAND_NAME}. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          {[
-            { src: "/img/payment/1.png", alt: "PayPal Payment Method", width: 45, height: 30 },
-            { src: "/img/payment/2.png", alt: "Bitcoin Crypto Payment", width: 45, height: 30 },
-            { src: "/img/payment/3.png", alt: "Visa Card Processing", width: 45, height: 30 },
-            { src: "/img/payment/4.png", alt: "Mastercard Secure Payment", width: 45, height: 30 },
-          ].map((item) => (
-            <div
-              key={item.alt}
-              className="relative h-9 w-14 flex-shrink-0 rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur-sm flex items-center justify-center hover:border-yellow-400/40 hover:bg-yellow-400/5 transition-all duration-300"
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                className="object-contain opacity-90 hover:opacity-100 transition-opacity"
-                loading="lazy"
-                sizes="56px"
-              />
-            </div>
-          ))}
-        </div>
+        <p className="text-xs text-white/40">Orders and payment options are confirmed on WhatsApp.</p>
       </div>
     </footer>
   );

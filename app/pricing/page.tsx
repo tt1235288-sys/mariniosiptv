@@ -10,16 +10,15 @@ import {
   ChevronDown, 
   CreditCard, 
   Award, 
-  Globe, 
-  Server, 
-  Trophy, 
+
+  Smartphone, 
   Tv, 
   Film, 
   MonitorPlay, 
   Wifi, 
   Calendar, 
-  Lock, 
-  ThumbsUp, 
+  MessageCircle, 
+  RotateCcw, 
   Headphones, 
   Sparkles, 
   LifeBuoy 
@@ -27,6 +26,19 @@ import {
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
+import {
+  CHANNEL_COUNT,
+  DEVICE_LABELS,
+  DEVICE_OPTIONS,
+  PLANS,
+  PLAN_MONTHS,
+  PREPAID_SUMMARY,
+  REFUND_WINDOW_DAYS,
+  VOD_COUNT,
+  price,
+  pricePerMonth,
+} from '@/lib/plans';
+import { PRICING_FAQS } from '@/lib/faqs';
 
 // FAQ Item Component (Semantic Button + Region)
 function FAQItem({ question, answer, id }: { question: string; answer: string; id: number }) {
@@ -116,13 +128,13 @@ export default function PricingPage() {
 
             {/* Exact Keyword Matched Intro Paragraph */}
             <p className="text-xl text-white/70 font-medium max-w-2xl mx-auto leading-relaxed">
-              Explore our verified <strong>{CONSTANTS.FOCUS_KEYWORD} pricing plans</strong> and get the <strong>best deals</strong> for ultra HD 4K live TV, sports, and movies with fast instant activation.
+              Compare <strong>{CONSTANTS.FOCUS_KEYWORD} pricing plans</strong> for 3, 6 and 12 months on 1, 2 or 3 devices. Plans start at {price(3, 1)}, and you order on WhatsApp.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mt-8 text-white/40 text-sm">
-              <span className="flex items-center gap-2"><Lock className="w-3.5 h-3.5 text-yellow-400/60" /> Cancel Anytime</span>
-              <span className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-yellow-400/60" /> Instant Activation</span>
-              <span className="flex items-center gap-2"><ThumbsUp className="w-3.5 h-3.5 text-yellow-400/60" /> 7-Day Money-Back</span>
+              <span className="flex items-center gap-2"><CreditCard className="w-3.5 h-3.5 text-yellow-400/60" /> Prepaid, No Auto-Renewal</span>
+              <span className="flex items-center gap-2"><MessageCircle className="w-3.5 h-3.5 text-yellow-400/60" /> Order on WhatsApp</span>
+              <span className="flex items-center gap-2"><RotateCcw className="w-3.5 h-3.5 text-yellow-400/60" /> {REFUND_WINDOW_DAYS}-Day Refund Window</span>
             </div>
           </FadeIn>
         </div>
@@ -149,14 +161,14 @@ export default function PricingPage() {
         
         <FadeInStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { icon: Tv, title: "15,000+ Live Channels", desc: `Sports, news, entertainment, and international channels from 100+ countries with ${CONSTANTS.FOCUS_KEYWORD}.` },
-            { icon: Film, title: "60,000+ VOD Library", desc: `Movies, TV series, and documentaries updated daily on ${CONSTANTS.FOCUS_KEYWORD}.` },
+            { icon: Tv, title: `${CHANNEL_COUNT} Live Channels`, desc: `Sports, news, entertainment, and international channels with ${CONSTANTS.FOCUS_KEYWORD}.` },
+            { icon: Film, title: `${VOD_COUNT} VOD Library`, desc: `Movies, TV series, and documentaries on ${CONSTANTS.FOCUS_KEYWORD}.` },
             { icon: MonitorPlay, title: "4K Ultra HD Quality", desc: `Crystal clear streaming on compatible channels and devices with ${CONSTANTS.FOCUS_KEYWORD}.` },
-            { icon: Wifi, title: "Anti-Freeze Technology", desc: `Buffer-free playback with advanced streaming optimization from ${CONSTANTS.FOCUS_KEYWORD}.` },
-            { icon: Calendar, title: "Full EPG Guide", desc: `7-day electronic program guide for all channels with ${CONSTANTS.FOCUS_KEYWORD}.` },
-            { icon: Trophy, title: "PPV Events Included", desc: `All major sports PPV events at no extra cost with ${CONSTANTS.FOCUS_KEYWORD}.` },
-            { icon: Globe, title: "Global Coverage", desc: `Servers in 100+ countries for low-latency ${CONSTANTS.FOCUS_KEYWORD} streaming.` },
-            { icon: Server, title: "99.9% Uptime", desc: `Enterprise-grade infrastructure with redundant servers for ${CONSTANTS.FOCUS_KEYWORD}.` },
+            { icon: Wifi, title: "Anti-Freeze Technology", desc: `Streams optimized to reduce buffering. Results depend on your connection and device.` },
+            { icon: Calendar, title: "Full EPG Guide", desc: `An electronic program guide shows what is on now and next.` },
+            { icon: Smartphone, title: "1 to 3 Devices", desc: `Order any plan for 1, 2 or 3 devices watching at the same time.` },
+            { icon: CreditCard, title: "Prepaid Billing", desc: `One payment for the full duration. Nothing renews automatically.` },
+            { icon: Headphones, title: "WhatsApp Support", desc: `Help with ordering, setup and troubleshooting on WhatsApp.` },
           ].map((feature, idx) => {
             const Icon = feature.icon;
             return (
@@ -191,29 +203,40 @@ export default function PricingPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="text-left p-4 text-white font-bold text-lg">Feature</th>
-                  <th className="text-center p-4 text-yellow-400 font-bold text-lg">3 Months</th>
-                  <th className="text-center p-4 text-yellow-400 font-bold text-lg bg-gradient-to-br from-yellow-400/10 to-transparent">12 Months</th>
-                  <th className="text-center p-4 text-yellow-400 font-bold text-lg">6 Months</th>
+                  <th scope="col" className="text-left p-4 text-white font-bold text-lg">Feature</th>
+                  {PLAN_MONTHS.map((months) => (
+                    <th key={months} scope="col" className="text-center p-4 text-yellow-400 font-bold text-lg">
+                      {months} Months
+                      <span className="block text-xs font-medium text-white/50">{PLANS[months].name}</span>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
+                {DEVICE_OPTIONS.map((devices) => (
+                    <tr key={devices} className="hover:bg-white/5 transition-colors">
+                      <th scope="row" className="p-4 text-left text-white/80 font-medium">{DEVICE_LABELS[devices]}</th>
+                      {PLAN_MONTHS.map((months) => (
+                        <td key={months} className="p-4 text-center text-yellow-400 font-medium">
+                          {price(months, devices)}
+                          <span className="block text-xs font-normal text-white/50">about {pricePerMonth(months, devices)} / month</span>
+                        </td>
+                      ))}
+                    </tr>
+                ))}
                 {[
-                  { feature: "Live Channels", basic: "15,000+", pro: "25,000+", premium: "18,000+" },
-                  { feature: "VOD Library", basic: "60,000+", pro: "100,000+", premium: "80,000+" },
-                  { feature: "4K Streaming", basic: "Yes", pro: "Yes", premium: "Yes" },
-                  { feature: "Sports PPV", basic: "Basic", pro: "All Included", premium: "Premium" },
-                  { feature: "EPG Guide", basic: "Standard", pro: "Full 7-Day", premium: "Full" },
-                  { feature: "Anti-Freeze Tech", basic: "Standard", pro: "VIP Advanced", premium: "Pro" },
-                  { feature: "VPN Included", basic: "No", pro: "Yes", premium: "No" },
-                  { feature: "Multi-Screen", basic: "1 Device", pro: "3 Devices", premium: "2 Devices" },
-                  { feature: "Support", basic: "Standard", pro: "VIP Priority", premium: "Priority" },
-                ].map((row, idx) => (
-                  <tr key={idx} className="hover:bg-white/5 transition-colors">
-                    <td className="p-4 text-white/80 font-medium">{row.feature}</td>
-                    <td className="p-4 text-center text-white/60">{row.basic}</td>
-                    <td className="p-4 text-center text-yellow-400 font-medium bg-gradient-to-br from-yellow-400/5 to-transparent">{row.pro}</td>
-                    <td className="p-4 text-center text-white/60">{row.premium}</td>
+                  { feature: 'Live Channels', value: CHANNEL_COUNT },
+                  { feature: 'VOD Library', value: VOD_COUNT },
+                  { feature: '4K Streaming', value: 'On supported channels' },
+                  { feature: 'EPG Guide', value: 'Included' },
+                  { feature: 'Billing', value: 'One prepaid payment' },
+                  { feature: 'Support', value: 'WhatsApp' },
+                ].map((row) => (
+                  <tr key={row.feature} className="hover:bg-white/5 transition-colors">
+                    <th scope="row" className="p-4 text-left text-white/80 font-medium">{row.feature}</th>
+                    {PLAN_MONTHS.map((months) => (
+                      <td key={months} className="p-4 text-center text-white/60">{row.value}</td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -232,7 +255,7 @@ export default function PricingPage() {
             </span>
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            Trusted by over 20,000 satisfied customers worldwide
+            How ordering, activation and support work
           </p>
         </FadeIn>
         
@@ -241,24 +264,24 @@ export default function PricingPage() {
             <div className="w-16 h-16 rounded-xl bg-yellow-400/10 flex items-center justify-center mb-4">
               <ShieldCheck className="w-8 h-8 text-yellow-400" />
             </div>
-            <span className="text-xl font-black text-white mb-2 block">Secure Payments</span>
-            <p className="text-white/50 text-sm">Encrypted transactions with top-tier gateways for {CONSTANTS.FOCUS_KEYWORD}.</p>
+            <span className="text-xl font-black text-white mb-2 block">Order on WhatsApp</span>
+            <p className="text-white/50 text-sm">This website takes no payments. We confirm the total and payment options with you in the chat.</p>
           </FadeInItem>
           
           <FadeInItem className="flex flex-col items-center text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-yellow-400/30 transition-all hover:-translate-y-1">
             <div className="w-16 h-16 rounded-xl bg-yellow-400/10 flex items-center justify-center mb-4">
               <Zap className="w-8 h-8 text-yellow-400" />
             </div>
-            <span className="text-xl font-black text-white mb-2 block">Instant Setup</span>
-            <p className="text-white/50 text-sm">Get {CONSTANTS.FOCUS_KEYWORD} credentials instantly after payment confirmation.</p>
+            <span className="text-xl font-black text-white mb-2 block">Activation</span>
+            <p className="text-white/50 text-sm">We send your {CONSTANTS.FOCUS_KEYWORD} login details after payment is confirmed.</p>
           </FadeInItem>
           
           <FadeInItem className="flex flex-col items-center text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-yellow-400/30 transition-all hover:-translate-y-1">
             <div className="w-16 h-16 rounded-xl bg-yellow-400/10 flex items-center justify-center mb-4">
               <CreditCard className="w-8 h-8 text-yellow-400" />
             </div>
-            <span className="text-xl font-black text-white mb-2 block">Money Back</span>
-            <p className="text-white/50 text-sm">7-day money-back guarantee on all {CONSTANTS.FOCUS_KEYWORD} subscription plans.</p>
+            <span className="text-xl font-black text-white mb-2 block">Refunds</span>
+            <p className="text-white/50 text-sm">Request a refund within {REFUND_WINDOW_DAYS} days of purchase. Eligibility is set out in our <Link href="/refund-policy" className="underline hover:text-yellow-400">Refund Policy</Link>.</p>
           </FadeInItem>
           
           <FadeInItem className="flex flex-col items-center text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-yellow-400/30 transition-all hover:-translate-y-1">
@@ -266,7 +289,7 @@ export default function PricingPage() {
               <Headphones className="w-8 h-8 text-yellow-400" />
             </div>
             <span className="text-xl font-black text-white mb-2 block">24/7 Support</span>
-            <p className="text-white/50 text-sm">Dedicated support team always ready to help you with any questions.</p>
+            <p className="text-white/50 text-sm">Message our support team on WhatsApp with any questions.</p>
           </FadeInItem>
         </FadeInStagger>
       </section>
@@ -274,16 +297,17 @@ export default function PricingPage() {
       {/* Social Sharing Bar */}
       <SocialShareBar />
 
-      {/* Money Back Guarantee Banner */}
+      {/* Billing and Refund Banner */}
       <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-yellow-400/10 via-transparent to-yellow-400/10 border border-yellow-400/20 rounded-2xl p-8 md:p-10 text-center">
           <div className="inline-flex items-center gap-2 bg-yellow-400/20 px-4 py-2 rounded-full border border-yellow-400/30 mb-4">
             <Award className="w-4 h-4 text-yellow-400" />
-            <span className="text-yellow-400 font-bold text-xs uppercase tracking-wider">Risk-Free Guarantee</span>
+            <span className="text-yellow-400 font-bold text-xs uppercase tracking-wider">Billing & Refunds</span>
           </div>
-          <p className="text-2xl md:text-3xl font-black text-white mb-3">7-Day Money-Back Guarantee</p>
+          <p className="text-2xl md:text-3xl font-black text-white mb-3">Prepaid, With a {REFUND_WINDOW_DAYS}-Day Refund Window</p>
           <p className="text-white/60 max-w-2xl mx-auto text-sm leading-relaxed">
-            Try {CONSTANTS.FOCUS_KEYWORD} risk-free for 7 days. If you are not completely satisfied with our service, receive a full refund with no questions asked.
+            {PREPAID_SUMMARY} You can request a refund within {REFUND_WINDOW_DAYS} days of purchase if your request meets the conditions in our{' '}
+            <Link href="/refund-policy" className="text-yellow-400 underline">Refund Policy</Link>.
           </p>
         </div>
       </section>
@@ -303,31 +327,9 @@ export default function PricingPage() {
         </FadeIn>
         
         <FadeInStagger className="space-y-4 relative z-10">
-          <FAQItem 
-            id={1}
-            question={`What payment methods does ${CONSTANTS.BRAND_NAME} accept?`} 
-            answer={`${CONSTANTS.BRAND_NAME} accepts all major credit cards including Visa, Mastercard, American Express, and Discover. We also accept PayPal and cryptocurrencies through secure, encrypted checkout gateways.`}
-          />
-          <FAQItem 
-            id={2}
-            question="Can I upgrade or downgrade my plan later?" 
-            answer="Yes, you can easily upgrade or downgrade your active plan at any time. Simply contact our support team and we will apply the prorated difference directly to your account."
-          />
-          <FAQItem 
-            id={3}
-            question="Is there any contract or cancellation fee?" 
-            answer="No, all packages are 100% prepaid. There are no contracts, hidden recurring fees, or cancellation charges."
-          />
-          <FAQItem 
-            id={4}
-            question="What happens after my subscription expires?" 
-            answer="You will receive renewal reminders before your subscription period ends. You can choose to renew anytime or let the service expire without penalty."
-          />
-          <FAQItem 
-            id={5}
-            question="How does the 7-day money-back guarantee work?" 
-            answer="If you experience any issues or are not satisfied with streaming performance within your first 7 days, reach out to our 24/7 support team for an immediate full refund."
-          />
+          {PRICING_FAQS.map((faq, index) => (
+            <FAQItem key={faq.q} id={index + 1} question={faq.q} answer={faq.a} />
+          ))}
         </FadeInStagger>
       </div>
 
@@ -339,7 +341,7 @@ export default function PricingPage() {
               Ready to Start Streaming with {CONSTANTS.FOCUS_KEYWORD}?
             </h2>
             <p className="text-white/60 text-lg mb-8 max-w-2xl mx-auto">
-              Join over 20,000 satisfied customers enjoying premium entertainment today.
+              Pick a plan above and send the order on WhatsApp.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -359,9 +361,8 @@ export default function PricingPage() {
               </Link>
             </div>
             <div className="flex flex-wrap justify-center gap-6 mt-8 text-white/40 text-xs">
-              <span className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-yellow-400/60" /> Instant Activation</span>
-              <span className="flex items-center gap-2"><Lock className="w-3.5 h-3.5 text-yellow-400/60" /> Secure Checkout</span>
-              <span className="flex items-center gap-2"><CreditCard className="w-3.5 h-3.5 text-yellow-400/60" /> All Major Cards</span>
+              <span className="flex items-center gap-2"><CreditCard className="w-3.5 h-3.5 text-yellow-400/60" /> One Prepaid Payment</span>
+              <span className="flex items-center gap-2"><MessageCircle className="w-3.5 h-3.5 text-yellow-400/60" /> Order on WhatsApp</span>
             </div>
           </FadeIn>
         </div>

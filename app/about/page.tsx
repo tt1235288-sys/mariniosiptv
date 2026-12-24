@@ -1,22 +1,22 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CHANNEL_COUNT, PREPAID_SUMMARY, REFUND_WINDOW_DAYS, VOD_COUNT } from '@/lib/plans';
 import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  Award, 
-  Globe, 
-  Users, 
-  Server, 
-  Zap, 
-  ShieldCheck, 
-  Trophy, 
-  Film, 
-  Tv, 
-  Clock, 
-  Headphones, 
-  Sparkles,
-  TrendingUp,
+
+import {
+  Award,
+  Calendar,
+  CheckCircle,
+  CreditCard,
+  Film,
+  Globe,
+  Headphones,
   Heart,
-  Star
+  MonitorSmartphone,
+  Server,
+  Sparkles,
+  Star,
+  Tv,
+  Zap
 } from 'lucide-react';
 
 export const metadata = generateSEOMetadata('About Us', '/about', 'Learn about Marinios IPTV, the service we offer and the devices we support.');
@@ -39,7 +39,7 @@ export default function AboutPage() {
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">{CONSTANTS.BRAND_NAME}</span>
           </h1>
           <p className="text-xl text-white/60 max-w-2xl mx-auto">
-            Discover the story behind the world's leading premium IPTV service provider.
+            What we offer, how it works and how to reach us.
           </p>
         </div>
       </section>
@@ -48,10 +48,10 @@ export default function AboutPage() {
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
-            { icon: Users, value: "20,000+", label: "Happy Subscribers" },
-            { icon: Globe, value: "100+", label: "Countries Covered" },
-            { icon: Server, value: "150+", label: "Server Locations" },
-            { icon: Trophy, value: "4.9/5", label: "Customer Rating" }
+            { icon: Tv, value: CHANNEL_COUNT, label: "Live Channels" },
+            { icon: Film, value: VOD_COUNT, label: "Movies & Series" },
+            { icon: MonitorSmartphone, value: "1 to 3", label: "Devices per Plan" },
+            { icon: Calendar, value: "3, 6, 12", label: "Months Prepaid" }
           ].map((stat, idx) => (
             <div key={idx} className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-yellow-400/30 transition-all">
               <stat.icon className="w-10 h-10 text-yellow-400 mx-auto mb-3" />
@@ -75,8 +75,8 @@ export default function AboutPage() {
             </div>
             <div>
               <p className="text-white/80 text-base leading-relaxed">
-                Welcome to <strong className="text-yellow-400">{CONSTANTS.BRAND_NAME}</strong>, the world's leading provider of premium <strong className="text-yellow-400">{CONSTANTS.FOCUS_KEYWORD}</strong> services. 
-                We built our platform with a single goal in mind: to revolutionize the way you experience television.
+                Welcome to <strong className="text-yellow-400">{CONSTANTS.BRAND_NAME}</strong>. We offer prepaid streaming plans for Smart TVs,
+                Firestick, phones, tablets and computers, with ordering and support on WhatsApp.
               </p>
             </div>
           </div>
@@ -86,8 +86,7 @@ export default function AboutPage() {
           
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Our Mission</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            To provide the most stable, high-definition streaming service at a competitive price, backed by exceptional customer support. 
-            We constantly update our VOD library and server technology to keep you ahead of the digital entertainment curve.
+            To provide a stable, high-definition streaming service at a clear price, with a support team you can message directly.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Who We Are</h2>
@@ -101,10 +100,10 @@ export default function AboutPage() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
             {[
-              { icon: ShieldCheck, title: "99.9% Uptime", desc: "Enterprise-grade infrastructure ensures your content is always available" },
-              { icon: Zap, title: "Anti-Freeze Tech", desc: "Proprietary streaming technology eliminates buffering" },
-              { icon: Globe, title: "Global Coverage", desc: "Servers in 100+ countries for optimal performance" },
-              { icon: Headphones, title: "24/7 Support", desc: "Expert support team always ready to assist you" }
+              { icon: CreditCard, title: "Prepaid Billing", desc: "One payment for the full plan, with no automatic renewal" },
+              { icon: Zap, title: "Anti-Freeze Tech", desc: "Streams optimized to reduce buffering" },
+              { icon: Globe, title: "International Channels", desc: "Local, regional and international programming" },
+              { icon: Headphones, title: "24/7 Support", desc: "Ordering, setup and troubleshooting help on WhatsApp" }
             ].map((item, idx) => (
               <div key={idx} className="flex gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
                 <item.icon className="w-8 h-8 text-yellow-400 flex-shrink-0" />
@@ -116,11 +115,10 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Our Infrastructure</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Streaming Quality</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            Our infrastructure is powered by global CDN networks, ensuring that every stream is delivered to your device with 
-            minimal latency and absolute reliability. Whether you are invested in live sports, blockbuster movies, or binge-worthy series, 
-            <strong className="text-yellow-400"> {CONSTANTS.BRAND_NAME}</strong> has you covered.
+            We work to keep every stream stable, but we do not guarantee uninterrupted service. Your internet connection,
+            Wi-Fi and device also affect playback, and our support team can help you check each of them.
           </p>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 my-6">
@@ -132,8 +130,8 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  <strong className="text-yellow-400">Technical Excellence:</strong> Our servers are strategically located across North America, 
-                  Europe, Asia, Australia, and the Middle East. We use intelligent routing to connect you to the fastest available server.
+                  <strong className="text-yellow-400">Recommended speed:</strong> At least 15 Mbps for HD and 30 Mbps for 4K, with a
+                  wired ethernet connection where possible.
                 </p>
               </div>
             </div>
@@ -141,17 +139,16 @@ export default function AboutPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Our Content Library</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            With <strong className="text-yellow-400">15,000+ live channels</strong> and <strong className="text-yellow-400">60,000+ video-on-demand titles</strong>, 
-            our content library is one of the largest in the industry. We offer:
+            With <strong className="text-yellow-400">{CHANNEL_COUNT} live channels</strong> and <strong className="text-yellow-400">{VOD_COUNT} video-on-demand titles</strong>,
+            our library covers:
           </p>
           <ul className="space-y-3 mb-6">
             {[
               "Premium sports networks (ESPN, Sky Sports, BT Sport, BeIN Sports, DAZN)",
               "Breaking news channels (CNN, BBC, Fox News, Sky News, Al Jazeera)",
               "Entertainment (HBO, Showtime, AMC, FX, Comedy Central)",
-              "International channels from 100+ countries",
-              "Kids content (Nickelodeon, Disney Channel, Cartoon Network)",
-              "PPV events included at no extra cost"
+              "International channels",
+              "Kids content (Nickelodeon, Disney Channel, Cartoon Network)"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
                 <Star className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
@@ -166,11 +163,11 @@ export default function AboutPage() {
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "7-day money-back guarantee on all plans",
-              "Instant activation after payment",
-              "24/7 customer support via live chat and WhatsApp",
-              "Regular content updates with new channels and VODs",
-              "Transparent pricing with no hidden fees"
+              `A ${REFUND_WINDOW_DAYS}-day window to request a refund under our Refund Policy`,
+              "Login details sent after payment is confirmed",
+              "Customer support on WhatsApp",
+              "The same service on every plan, with prices shown before you order",
+              "Prepaid billing with no automatic renewal"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
                 <CheckCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
@@ -188,26 +185,22 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  <strong className="text-green-400">Our Promise:</strong> We are committed to your satisfaction. If you're not happy with our service, 
-                  we'll refund your payment within 7 days. No questions asked.
+                  <strong className="text-green-400">Billing and refunds:</strong> {PREPAID_SUMMARY} You can request a refund within {REFUND_WINDOW_DAYS} days
+                  of purchase, and our <Link href="/refund-policy" className="text-green-400 underline">Refund Policy</Link> explains which requests qualify.
                 </p>
               </div>
             </div>
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">Join Our Community</h2>
-          <p className="text-white/70 leading-relaxed mb-6">
-            Thousands of satisfied customers have already made the switch to <strong className="text-yellow-400">{CONSTANTS.BRAND_NAME}</strong>. 
-            Join our growing community and experience television the way it was meant to be - unlimited, affordable, and high-quality.
-          </p>
+
         </div>
 
         {/* CTA Section */}
         <div className="mt-12 text-center">
           <div className="bg-gradient-to-r from-yellow-400/10 via-transparent to-yellow-400/10 border border-yellow-400/20 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-white mb-3">Ready to Experience the Best IPTV Service?</h3>
+            <h3 className="text-2xl font-bold text-white mb-3">Ready to Choose a Plan?</h3>
             <p className="text-white/60 text-sm mb-6">
-              Join over 20,000 satisfied customers enjoying premium entertainment with {CONSTANTS.FOCUS_KEYWORD}
+              Compare {CONSTANTS.FOCUS_KEYWORD} prices for 3, 6 and 12 months
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link 
@@ -236,6 +229,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
-// Missing import
-import { CheckCircle } from 'lucide-react';

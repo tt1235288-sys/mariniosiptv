@@ -6,7 +6,8 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import SplashLoader from './components/SplashLoader';
 import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { SITE_DESCRIPTION } from '@/lib/plans';
+import AnalyticsConsent from './components/AnalyticsConsent';
 import NextTopLoader from 'nextjs-toploader';
 
 const poppins = Poppins({
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     default: `${CONSTANTS.FOCUS_KEYWORD} - Premium 4K Streaming & Live TV 2026`,
     template: `%s | ${CONSTANTS.BRAND_NAME}`,
   },
-  description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
+  description: SITE_DESCRIPTION,
   authors: [{ name: `${CONSTANTS.BRAND_NAME} Team` }],
   creator: CONSTANTS.BRAND_NAME,
   publisher: CONSTANTS.BRAND_NAME,
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${CONSTANTS.FOCUS_KEYWORD} - Premium 4K Streaming & Live TV 2026`,
-    description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
+    description: SITE_DESCRIPTION,
     siteName: CONSTANTS.BRAND_NAME,
     locale: 'en_US',
     type: 'website',
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${CONSTANTS.FOCUS_KEYWORD} - Premium 4K Streaming & Live TV 2026`,
-    description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
+    description: SITE_DESCRIPTION,
     images: [`${baseUrl}/img/structer.png`],
   },
   icons: {
@@ -153,7 +154,7 @@ const OrganizationSchema = () => (
         url: baseUrl,
         logo: `${baseUrl}/img/structer.png`,
         image: `${baseUrl}/img/structer.png`,
-        description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
+        description: SITE_DESCRIPTION,
         sameAs: [
           'https://twitter.com/mariniosiptv',
           'https://facebook.com/mariniosiptv',
@@ -178,7 +179,7 @@ const WebsiteSchema = () => (
         name: CONSTANTS.BRAND_NAME,
         alternateName: CONSTANTS.FOCUS_KEYWORD,
         url: baseUrl,
-        description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
+        description: SITE_DESCRIPTION,
       }),
     }}
   />
@@ -192,8 +193,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#0f172a" />
@@ -227,10 +227,10 @@ export default function RootLayout({
         {children}
         <Footer />
 
-        {/* Google Analytics */}
-        <GoogleAnalytics gaId="G-6NR51QZXKL" />
-
         <FloatingWhatsApp />
+
+        {/* Google Analytics, only after consent */}
+        <AnalyticsConsent />
       </body>
     </html>
   );

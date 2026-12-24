@@ -4,33 +4,9 @@ import { useState } from 'react';
 import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import { ChevronDown } from 'lucide-react';
 import { CONSTANTS } from '@/lib/seo';
+import { HOME_FAQS } from '@/lib/faqs';
 
-const faqs = [
-  { 
-    q: "What devices are supported by MARINIOS IPTV?", 
-    a: "Our MARINIOS IPTV service is compatible with almost all devices including Smart TVs (Samsung, LG), Android Boxes, Apple TV, Firestick, Mag, Smartphones, and PC/Mac." 
-  },
-  { 
-    q: "Can I use my MARINIOS IPTV subscription on multiple devices?", 
-    a: "Yes, you can upgrade your MARINIOS IPTV connection plan to support up to 3 simultaneous devices viewing at the same time. Check our pricing section for details on adding extra connections." 
-  },
-  { 
-    q: "What internet speed is required for MARINIOS IPTV streaming?", 
-    a: "For smooth MARINIOS IPTV streaming, we recommend a minimum of 15 Mbps for HD and 30 Mbps for 4K streaming qualities. A wired ethernet connection is always preferred for the best stability." 
-  },
-  { 
-    q: "Is there a contract or cancellation fee with MARINIOS IPTV?", 
-    a: "No, our MARINIOS IPTV service is completely prepaid. There are no contracts or hidden cancellation fees. You can cancel anytime without any hassle." 
-  },
-  { 
-    q: "How long does it take to activate my MARINIOS IPTV account?", 
-    a: "MARINIOS IPTV activation is typically instant after payment confirmation. You will receive an email with your credentials and setup instructions within minutes." 
-  },
-  { 
-    q: "Do you offer international channels with MARINIOS IPTV?", 
-    a: "Absolutely! MARINIOS IPTV provides channels from over 100 countries, including local, regional, and premium international broadcast networks." 
-  }
-];
+const faqs = HOME_FAQS;
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

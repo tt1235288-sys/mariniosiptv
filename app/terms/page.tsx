@@ -1,4 +1,5 @@
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, LEGAL_LAST_UPDATED, generateSEOMetadata } from '@/lib/seo';
+import { PREPAID_SUMMARY, REFUND_WINDOW_DAYS } from '@/lib/plans';
 import Link from 'next/link';
 import EmailContact from '../components/EmailContact';
 import { ShieldCheck, FileText, AlertCircle, CheckCircle, CreditCard, UserCheck, Ban, RefreshCw, Mail, Scale, BookOpen } from 'lucide-react';
@@ -24,7 +25,7 @@ export default function TermsPage() {
             Please read these terms carefully before using {CONSTANTS.FOCUS_KEYWORD} services.
           </p>
           <p className="text-sm text-white/40 mt-4">
-            Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            Last Updated: {LEGAL_LAST_UPDATED}
           </p>
         </div>
       </section>
@@ -66,8 +67,8 @@ export default function TermsPage() {
             {[
               "You are at least 18 years of age",
               "You have the legal capacity to enter into a binding agreement",
-              "You will provide accurate and complete information when creating your account",
-              "You will not share your account credentials with others",
+              "You will provide accurate and complete information when you order",
+              "You will not share your login details with others",
               "You will comply with all applicable laws and regulations"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
@@ -95,13 +96,13 @@ export default function TermsPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">3. Subscription Plans and Payments</h2>
           <p className="text-white/70 leading-relaxed mb-4">
-            {CONSTANTS.BRAND_NAME} offers various subscription plans as described on our Pricing page. By subscribing, you agree to:
+            {CONSTANTS.BRAND_NAME} offers the plans described on our <Link href="/pricing" className="text-yellow-400 underline">Pricing page</Link>. {PREPAID_SUMMARY} By subscribing, you agree to:
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "Pay all fees associated with your chosen subscription plan",
-              "Provide accurate and complete payment information",
-              "Authorize us to charge your selected payment method for the subscription duration",
+              "Pay the full price of your chosen plan in advance",
+              "Place a new order if you want to continue after your plan ends",
+              "Use the service on no more devices at the same time than your plan allows",
               "Be responsible for any taxes applicable to your subscription"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
@@ -120,8 +121,8 @@ export default function TermsPage() {
               </div>
               <div>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  <strong className="text-green-400">Payment Security:</strong> All payments are processed through secure, 
-                  PCI-compliant payment gateways. We do not store your full payment card details on our servers.
+                  <strong className="text-green-400">How payment works:</strong> This website does not take payments or ask for card details.
+                  Orders and payment options are confirmed with you on WhatsApp.
                 </p>
               </div>
             </div>
@@ -165,8 +166,8 @@ export default function TermsPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">5. Refund Policy</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            We offer a 7-day money-back guarantee on all subscription plans. If you are not completely satisfied with our Service, 
-            you may request a full refund within 7 days of your purchase date. To request a refund, please contact our support team.
+            You may request a refund within {REFUND_WINDOW_DAYS} days of your purchase date. The conditions, and how to make a request, are in
+            our <Link href="/refund-policy" className="text-yellow-400 underline">Refund Policy</Link>, which is part of these Terms.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">6. Service Availability and Modifications</h2>
@@ -177,7 +178,7 @@ export default function TermsPage() {
           <ul className="space-y-3 mb-6">
             {[
               "Modify, suspend, or discontinue any aspect of the Service",
-              "Change subscription fees with reasonable notice",
+              "Change prices for future orders with reasonable notice",
               "Perform scheduled maintenance that may temporarily affect availability"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
