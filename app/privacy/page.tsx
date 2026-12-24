@@ -3,7 +3,7 @@ import Link from 'next/link';
 import EmailContact from '../components/EmailContact';
 import { ShieldCheck, Lock, Eye, Database, Mail, FileText, CheckCircle, AlertCircle, Server, Cookie, Users } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('Privacy Policy');
+export const metadata = generateSEOMetadata('Privacy Policy', '/privacy', 'How Marinios IPTV collects, uses and protects personal information.');
 
 export default function PrivacyPage() {
   return (

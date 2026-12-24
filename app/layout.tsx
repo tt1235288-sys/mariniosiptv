@@ -5,7 +5,7 @@ import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import SplashLoader from './components/SplashLoader';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import NextTopLoader from 'nextjs-toploader';
 
@@ -52,21 +52,15 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: `${baseUrl}/`,
-  },
   openGraph: {
     title: `${CONSTANTS.FOCUS_KEYWORD} - Premium 4K Streaming & Live TV 2026`,
     description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
-    url: `${baseUrl}/`,
     siteName: CONSTANTS.BRAND_NAME,
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `${baseUrl}/img/structer.png`,
-        width: 1200,
-        height: 630,
+        ...SHARE_IMAGE,
         alt: `${CONSTANTS.FOCUS_KEYWORD} - Premium IPTV Service`,
       },
     ],
@@ -76,8 +70,6 @@ export const metadata: Metadata = {
     title: `${CONSTANTS.FOCUS_KEYWORD} - Premium 4K Streaming & Live TV 2026`,
     description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
     images: [`${baseUrl}/img/structer.png`],
-    creator: `@${CONSTANTS.BRAND_NAME}`,
-    site: `@${CONSTANTS.BRAND_NAME}`,
   },
   icons: {
     icon: [
@@ -119,9 +111,6 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#0f172a',
     'msapplication-TileImage': '/img/favicons/mstile-144x144.png',
     'msapplication-config': '/img/favicons/browserconfig.xml',
-  },
-  verification: {
-    google: 'G-6NR51QZXKL',
   },
   category: 'entertainment',
   keywords: [
@@ -165,12 +154,6 @@ const OrganizationSchema = () => (
         logo: `${baseUrl}/img/structer.png`,
         image: `${baseUrl}/img/structer.png`,
         description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'customer support',
-          availableLanguage: ['English'],
-          contactOption: 'TollFree',
-        },
         sameAs: [
           'https://twitter.com/mariniosiptv',
           'https://facebook.com/mariniosiptv',
@@ -196,230 +179,6 @@ const WebsiteSchema = () => (
         alternateName: CONSTANTS.FOCUS_KEYWORD,
         url: baseUrl,
         description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${baseUrl}/search?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
-      }),
-    }}
-  />
-);
-
-// Product Schema
-const ProductSchema = () => (
-  <script
-    type="application/ld+json"
-    id="product-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: `${CONSTANTS.BRAND_NAME} Premium Subscription`,
-        image: `${baseUrl}/img/structer.png`,
-        description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
-        brand: {
-          '@type': 'Brand',
-          name: CONSTANTS.BRAND_NAME,
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '5000',
-          bestRating: '5',
-          worstRating: '1',
-        },
-        offers: [
-          {
-            '@type': 'Offer',
-            name: 'Starter Plan - 3 Months',
-            priceCurrency: 'USD',
-            price: '30.00',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: `${baseUrl}/pricing`,
-          },
-          {
-            '@type': 'Offer',
-            name: 'Value Plan - 6 Months',
-            priceCurrency: 'USD',
-            price: '50.00',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: `${baseUrl}/pricing`,
-          },
-          {
-            '@type': 'Offer',
-            name: 'Ultimate Plan - 12 Months',
-            priceCurrency: 'USD',
-            price: '80.00',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: `${baseUrl}/pricing`,
-          },
-        ],
-      }),
-    }}
-  />
-);
-
-// Service Schema
-const ServiceSchema = () => (
-  <script
-    type="application/ld+json"
-    id="service-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: `${CONSTANTS.BRAND_NAME} IPTV Subscription`,
-        alternateName: CONSTANTS.FOCUS_KEYWORD,
-        serviceType: 'IPTV Subscription',
-        provider: {
-          '@type': 'Organization',
-          name: CONSTANTS.BRAND_NAME,
-        },
-        description: `Stream 15,000+ live channels, sports PPV & 60K+ 4K movies with ${CONSTANTS.FOCUS_KEYWORD}. Fast activation, anti-freeze servers & zero buffering. Start your trial today!`,
-        areaServed: 'Worldwide',
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Subscription Plans',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Starter Plan',
-              },
-              price: '30',
-              priceCurrency: 'USD',
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Value Plan',
-              },
-              price: '50',
-              priceCurrency: 'USD',
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Ultimate Plan',
-              },
-              price: '80',
-              priceCurrency: 'USD',
-            },
-          ],
-        },
-      }),
-    }}
-  />
-);
-
-// FAQ Schema
-const FAQSchema = () => (
-  <script
-    type="application/ld+json"
-    id="faq-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What is Marinios IPTV?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Marinios IPTV is a premium IPTV subscription service offering 15,000+ live channels and 60,000+ VODs in 4K quality with anti-freeze technology.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is Marinios IPTV the best IPTV service?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "Based on Marinios IPTV reviews, it's one of the highest-rated IPTV providers with 4.9/5 stars from 5000+ reviews.",
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What devices support Marinios IPTV?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Marinios IPTV works on all major devices including Smart TVs, Android, iOS, Firestick, MAG boxes, and PC/Mac.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Does Marinios IPTV offer a free trial?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Marinios IPTV offers a 7-day money-back guarantee, allowing you to test the service risk-free.',
-            },
-          },
-        ],
-      }),
-    }}
-  />
-);
-
-// WebPage Schema
-const WebPageSchema = () => (
-  <script
-    type="application/ld+json"
-    id="webpage-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: `${CONSTANTS.FOCUS_KEYWORD} - Best IPTV Service 2026`,
-        description: `Stream 15,000+ Live Channels & 60,000+ VODs in 4K. Fast activation, anti-freeze tech, 24/7 support.`,
-        url: `${baseUrl}/`,
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: `${baseUrl}/img/structer.png`,
-          width: 1200,
-          height: 630,
-        },
-      }),
-    }}
-  />
-);
-
-// Article Schema
-const ArticleSchema = () => (
-  <script
-    type="application/ld+json"
-    id="article-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: `${CONSTANTS.FOCUS_KEYWORD} - Best IPTV Service 2026 | 4K Streaming`,
-        image: [`${baseUrl}/img/structer.png`],
-        datePublished: '2026-01-01T00:00:00+00:00',
-        dateModified: '2026-08-19T00:00:00+00:00',
-        author: {
-          '@type': 'Person',
-          name: `${CONSTANTS.BRAND_NAME} Team`,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: CONSTANTS.BRAND_NAME,
-          logo: {
-            '@type': 'ImageObject',
-            url: `${baseUrl}/img/structer.png`,
-          },
-        },
       }),
     }}
   />
@@ -463,11 +222,6 @@ export default function RootLayout({
         {/* JSON-LD Schemas */}
         <OrganizationSchema />
         <WebsiteSchema />
-        <ProductSchema />
-        <ServiceSchema />
-        <FAQSchema />
-        <WebPageSchema />
-        <ArticleSchema />
 
         <Header />
         {children}

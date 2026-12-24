@@ -61,6 +61,7 @@ export default function Footer() {
               <li><Link href="/privacy" className="text-white/50 hover:text-yellow-400 transition-colors">Privacy Policy</Link></li>
               <li><Link href="/about" className="text-white/50 hover:text-yellow-400 transition-colors">About Us</Link></li>
               <li><Link href="/refund-policy" className="text-white/50 hover:text-yellow-400 transition-colors">Refund Policy</Link></li>
+              <li><Link href="/dmca" className="text-white/50 hover:text-yellow-400 transition-colors">DMCA Policy</Link></li>
             </ul>
           </div>
         </div>

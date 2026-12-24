@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${CONSTANTS.DOMAIN}`),
-  title: `Easy Setup Guide 2026 | ${CONSTANTS.BRAND_NAME}`,
+  title: 'Easy Setup Guide 2026',
   description: `Step-by-step setup guide for Firestick, Smart TV, Android, iOS, Apple TV, PC & Mac with ${CONSTANTS.BRAND_NAME}. Start streaming in 5 minutes.`,
   keywords: [
     `${CONSTANTS.FOCUS_KEYWORD} setup`,
@@ -30,9 +30,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-        width: 1200,
-        height: 630,
+        ...SHARE_IMAGE,
         alt: `${CONSTANTS.BRAND_NAME} Setup Guide`,
       },
     ],
@@ -42,8 +40,6 @@ export const metadata: Metadata = {
     title: `Easy Setup Guide 2026 | ${CONSTANTS.BRAND_NAME}`,
     description: `Step-by-step installation tutorial for all devices. Quick 5-minute setup.`,
     images: [`https://${CONSTANTS.DOMAIN}/img/structer.png`],
-    creator: `@${CONSTANTS.BRAND_NAME}`,
-    site: `@${CONSTANTS.BRAND_NAME}`,
   },
   robots: {
     index: true,
@@ -193,25 +189,6 @@ const BreadcrumbSchema = () => (
   />
 );
 
-// JSON-LD Organization Schema
-const OrganizationSchema = () => (
-  <script
-    type="application/ld+json"
-    id="organization-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": CONSTANTS.BRAND_NAME,
-        "alternateName": CONSTANTS.FOCUS_KEYWORD,
-        "url": `https://${CONSTANTS.DOMAIN}`,
-        "logo": `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-      })
-    }}
-  />
-);
-
 export default function SetupLayout({
   children,
 }: {
@@ -219,7 +196,6 @@ export default function SetupLayout({
 }) {
   return (
     <>
-      <OrganizationSchema />
       <HowToSchema />
       <SetupFAQSchema />
       <BreadcrumbSchema />

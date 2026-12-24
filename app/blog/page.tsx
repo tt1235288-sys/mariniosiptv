@@ -1,6 +1,6 @@
 // app/blog/page.tsx
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
@@ -8,11 +8,7 @@ import { Metadata } from 'next';
 // FIXED: Metadata for Blog Listing Page - Shortened title and description
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${CONSTANTS.DOMAIN}`),
-  title: {
-    // FIXED: Shortened to 55 characters (within 50-60 range)
-    default: `${CONSTANTS.FOCUS_KEYWORD} Blog - IPTV Tips & Guides 2026`,
-    template: `%s | ${CONSTANTS.BRAND_NAME}`,
-  },
+  title: { absolute: `${CONSTANTS.FOCUS_KEYWORD} Blog - IPTV Tips & Guides 2026` },
   // FIXED: Shortened to 155 characters (within 150-160 range)
   description: `Read the latest ${CONSTANTS.FOCUS_KEYWORD} articles, guides, and news. Learn IPTV setup tips, channel updates, and streaming optimization.`,
   keywords: [
@@ -41,9 +37,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-        width: 1200,
-        height: 630,
+        ...SHARE_IMAGE,
         alt: `${CONSTANTS.FOCUS_KEYWORD} Blog - IPTV Tips & Guides`,
       },
     ],
@@ -53,8 +47,6 @@ export const metadata: Metadata = {
     title: `${CONSTANTS.FOCUS_KEYWORD} Blog - IPTV Tips & Guides`,
     description: `Latest IPTV tips, guides, and news from ${CONSTANTS.FOCUS_KEYWORD}.`,
     images: [`https://${CONSTANTS.DOMAIN}/img/structer.png`],
-    creator: `@${CONSTANTS.BRAND_NAME}`,
-    site: `@${CONSTANTS.BRAND_NAME}`,
   },
   robots: {
     index: true,
@@ -149,9 +141,7 @@ const WebPageSchema = () => (
         "url": `https://${CONSTANTS.DOMAIN}/blog`,
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-          "width": "1200",
-          "height": "630"
+          ...SHARE_IMAGE
         }
       })
     }}

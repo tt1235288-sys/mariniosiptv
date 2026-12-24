@@ -3,7 +3,7 @@ import Link from 'next/link';
 import EmailContact from '../components/EmailContact';
 import { ShieldCheck, FileText, AlertCircle, CheckCircle, CreditCard, UserCheck, Ban, RefreshCw, Mail, Scale, BookOpen } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('Terms of Service');
+export const metadata = generateSEOMetadata('Terms of Service', '/terms', 'The terms that apply when you use Marinios IPTV services.');
 
 export default function TermsPage() {
   return (

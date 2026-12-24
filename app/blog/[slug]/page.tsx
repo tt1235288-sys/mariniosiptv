@@ -1,5 +1,5 @@
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -29,10 +29,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const resolvedParams = await params;
   const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
-  if (!post) return generateSEOMetadata('Article Not Found');
+  if (!post) return { title: 'Article Not Found' };
   
-  // Clean short title (< 42 chars). Next.js layout template will append the brand once.
-  const shortTitle = post.title.length > 40 ? post.title.substring(0, 38) + '...' : post.title;
+  // Full title. The brand is added only when the post title does not already contain it.
+  const fullTitle = post.title.includes(CONSTANTS.BRAND_NAME) ? post.title : `${post.title} | ${CONSTANTS.BRAND_NAME}`;
   
   const rawDesc = post.description || post.excerpt || `Read the complete guide about ${post.title}.`;
   const cleanDescription = rawDesc.length > 135 ? rawDesc.substring(0, 132) + '...' : rawDesc;
@@ -40,15 +40,14 @@ export async function generateMetadata({ params }: Props) {
   const articleImage = post.image.startsWith('http') ? post.image : `https://${CONSTANTS.DOMAIN}${post.image}`;
   
   return {
-    // Only return the article title - DO NOT append brand name here to prevent double brand stacking
-    title: shortTitle,
+    title: { absolute: fullTitle },
     description: cleanDescription,
     keywords: post.keywords?.join(', '),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${shortTitle} | ${CONSTANTS.BRAND_NAME}`,
+      title: fullTitle,
       description: cleanDescription,
       url: canonicalUrl,
       type: 'article',
@@ -57,15 +56,13 @@ export async function generateMetadata({ params }: Props) {
       images: [
         {
           url: articleImage,
-          width: 1200,
-          height: 630,
           alt: post.title,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${shortTitle} | ${CONSTANTS.BRAND_NAME}`,
+      title: fullTitle,
       description: cleanDescription,
       images: [articleImage],
     },

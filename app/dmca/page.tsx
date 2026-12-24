@@ -3,7 +3,7 @@ import Link from 'next/link';
 import EmailContact from '../components/EmailContact';
 import { ShieldCheck, Mail, FileText, AlertCircle, CheckCircle, ExternalLink } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('DMCA Policy');
+export const metadata = generateSEOMetadata('DMCA Policy', '/dmca', 'How to submit a copyright notice to Marinios IPTV and what it must include.');
 
 export default function DMCAPage() {
   return (

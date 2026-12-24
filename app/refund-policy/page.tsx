@@ -14,7 +14,7 @@ import {
   RefreshCw 
 } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('Refund Policy');
+export const metadata = generateSEOMetadata('Refund Policy', '/refund-policy', 'Refund eligibility and how to request a refund from Marinios IPTV.');
 
 export default function RefundPolicyPage() {
   return (

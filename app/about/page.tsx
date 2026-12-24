@@ -19,7 +19,7 @@ import {
   Star
 } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('About Us');
+export const metadata = generateSEOMetadata('About Us', '/about', 'Learn about Marinios IPTV, the service we offer and the devices we support.');
 
 export default function AboutPage() {
   return (
