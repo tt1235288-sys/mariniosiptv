@@ -1,8 +1,9 @@
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import EmailContact from '../components/EmailContact';
 import { ShieldCheck, Mail, FileText, AlertCircle, CheckCircle, ExternalLink } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('DMCA Policy');
+export const metadata = generateSEOMetadata('DMCA Policy', '/dmca', 'How to submit a copyright notice to Marinios IPTV and what it must include.');
 
 export default function DMCAPage() {
   return (
@@ -48,7 +49,7 @@ export default function DMCAPage() {
         <div className="prose prose-invert prose-yellow max-w-none">
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">1. Our Commitment to Copyright Law</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            {CONSTANTS.BRAND_NAME} ("{CONSTANTS.FOCUS_KEYWORD}", "we", "us", or "our") is committed to complying with 
+            {CONSTANTS.BRAND_NAME} (&quot;{CONSTANTS.FOCUS_KEYWORD}&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to complying with 
             the Digital Millennium Copyright Act (DMCA) and respecting the intellectual property rights of others. 
             We expect our users and service to do the same.
           </p>
@@ -71,14 +72,14 @@ export default function DMCAPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">4. How to Submit a DMCA Notice</h2>
           <p className="text-white/70 leading-relaxed mb-4">
-            To file a DMCA notice with {CONSTANTS.BRAND_NAME}, please send an email to:
+            To file a DMCA notice with {CONSTANTS.BRAND_NAME}, please use the contact method below:
           </p>
           
           <div className="bg-slate-900/50 border border-white/10 rounded-2xl p-6 my-6 text-center">
             <Mail className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
-            <a href="mailto:dmca@mariniosiptv.vip" className="text-yellow-400 font-bold text-xl hover:text-yellow-300 transition-colors">
-              dmca@{CONSTANTS.DOMAIN}
-            </a>
+            <p className="text-white/70 text-lg">
+              Email: <EmailContact user="dmca" topic="DMCA notice" className="font-bold" />
+            </p>
           </div>
 
           <p className="text-white/70 leading-relaxed mb-4">
@@ -151,7 +152,7 @@ export default function DMCAPage() {
           <ul className="space-y-2 mb-8">
             <li className="flex items-center gap-3 text-white/70">
               <Mail className="w-4 h-4 text-yellow-400" />
-              <span>Email: <a href="mailto:dmca@mariniosiptv.vip" className="text-yellow-400 hover:text-yellow-300">dmca@{CONSTANTS.DOMAIN}</a></span>
+              <span>Email: <EmailContact user="dmca" topic="DMCA policy" /></span>
             </li>
           </ul>
         </div>

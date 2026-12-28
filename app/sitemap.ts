@@ -31,6 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
+    ...['/about', '/contact', '/dmca', '/privacy', '/refund-policy', '/terms'].map((path) => ({
+      url: `${baseUrl}${path}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.4,
+    })),
   ];
 
   // Dynamic blog posts

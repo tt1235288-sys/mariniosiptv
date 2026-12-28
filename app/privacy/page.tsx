@@ -1,8 +1,10 @@
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, LEGAL_LAST_UPDATED, generateSEOMetadata } from '@/lib/seo';
+import { CookieSettingsButton } from '../components/AnalyticsConsent';
 import Link from 'next/link';
+import EmailContact from '../components/EmailContact';
 import { ShieldCheck, Lock, Eye, Database, Mail, FileText, CheckCircle, AlertCircle, Server, Cookie, Users } from 'lucide-react';
 
-export const metadata = generateSEOMetadata('Privacy Policy');
+export const metadata = generateSEOMetadata('Privacy Policy', '/privacy', 'How Marinios IPTV collects, uses and protects personal information.');
 
 export default function PrivacyPage() {
   return (
@@ -23,7 +25,7 @@ export default function PrivacyPage() {
             At {CONSTANTS.BRAND_NAME}, we take your privacy seriously. Learn how we collect, use, and protect your information.
           </p>
           <p className="text-sm text-white/40 mt-4">
-            Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            Last Updated: {LEGAL_LAST_UPDATED}
           </p>
         </div>
       </section>
@@ -55,11 +57,11 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "Email address (for account creation and communication)",
-              "Payment information (processed securely through third-party payment gateways)",
-              "IP address and device information (for security and analytics)",
-              "Subscription preferences and plan selection",
-              "Communication preferences"
+              "What you send us on WhatsApp: your phone number, WhatsApp profile name and messages",
+              "Your order: the plan, duration, number of devices and price in the order message",
+              "Details you type into our contact form: name, email address, subject and message. They reach us only if you press Send in WhatsApp",
+              "Technical data that web servers normally receive, such as your IP address and browser type",
+              "Usage data from Google Analytics, only if you accept analytics cookies"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
                 <CheckCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
@@ -77,13 +79,33 @@ export default function PrivacyPage() {
               </div>
               <div>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  <strong className="text-yellow-400">What We Do NOT Collect:</strong> We do not track your specific viewing habits, 
-                  store your payment card details (all payments are processed by trusted third-party providers), 
-                  or sell your personal information to third parties.
+                  <strong className="text-yellow-400">What this website does not do:</strong> It has no user accounts and no checkout,
+                  it does not ask for payment card details, and we do not sell your personal information.
                 </p>
               </div>
             </div>
           </div>
+
+          <h3 id="whatsapp" className="text-xl md:text-2xl font-bold text-white mt-8 mb-4">WhatsApp and support-tv.online</h3>
+          <p className="text-white/70 leading-relaxed mb-4">
+            Our order buttons, chat widget, support links and contact form all lead to WhatsApp. When you use one:
+          </p>
+          <ul className="space-y-3 mb-6">
+            {[
+              "Your browser first opens support-tv.online, a separate address that forwards you to WhatsApp.",
+              "The prepared message is part of that link, so support-tv.online receives it, together with your IP address and browser type, before you press Send. A message from the contact form includes your name and email address.",
+              "support-tv.online then opens WhatsApp (wa.me) with the same message filled in.",
+              "WhatsApp is run by Meta, which handles your data under its own privacy policy. We receive your message only after you press Send."
+            ].map((item, idx) => (
+              <li key={idx} className="flex items-start gap-3 text-white/70">
+                <CheckCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-white/70 leading-relaxed mb-6">
+            Please do not put card numbers or passwords in these messages.
+          </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">2. How We Use Your Information</h2>
           <p className="text-white/70 leading-relaxed mb-4">
@@ -91,11 +113,10 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-3 mb-6">
             {[
-              "To create and manage your account",
-              "To process your subscription payments",
-              "To send you important service announcements and updates",
-              "To respond to your customer support inquiries",
-              "To improve our service and user experience",
+              "To confirm your order and payment, and to send your login details",
+              "To answer your questions and give support",
+              "To handle refund requests",
+              "To understand how the website is used, if you accepted analytics cookies",
               "To detect and prevent fraud or unauthorized access"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
@@ -107,23 +128,9 @@ export default function PrivacyPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">3. Data Security</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            We implement industry-standard security measures to protect your personal information from unauthorized access, 
-            disclosure, alteration, or destruction. These measures include:
+            This website is served over HTTPS, which encrypts the connection between your browser and our site. No website or
+            messaging service can be guaranteed completely secure, so please share only what we need to help you.
           </p>
-          <ul className="space-y-3 mb-6">
-            {[
-              "SSL/TLS encryption for all data transmission",
-              "Secure servers protected by firewalls",
-              "Regular security audits and updates",
-              "Restricted access to personal information",
-              "Two-factor authentication for administrative access"
-            ].map((item, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-white/70">
-                <CheckCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
 
           <div className="bg-green-500/5 border border-green-500/20 rounded-2xl p-6 my-6">
             <div className="flex gap-4">
@@ -143,16 +150,33 @@ export default function PrivacyPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">4. Cookies and Tracking Technologies</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            We use cookies and similar tracking technologies to enhance your browsing experience, analyze website traffic, 
-            and remember your preferences. You can control cookie settings through your browser preferences.
+            We use Google Analytics to see how visitors use this website. It is off by default. It loads, and sets its cookies
+            (names starting with _ga), only after you choose Accept in our cookie notice. If you choose Decline, it does not load.
+          </p>
+          <p className="text-white/70 leading-relaxed mb-6">
+            We save your choice in your browser&apos;s local storage. You can change it at any time in{' '}
+            <CookieSettingsButton className="text-yellow-400 underline cursor-pointer" />, also linked at the bottom of every page.
+            If you withdraw consent, we stop loading Google Analytics and delete its cookies for this site from your browser.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">5. Third-Party Services</h2>
-          <p className="text-white/70 leading-relaxed mb-6">
-            We may use third-party service providers to assist with payment processing, analytics, and customer support. 
-            These providers are contractually obligated to protect your information and only use it for the purposes 
-            specified by {CONSTANTS.BRAND_NAME}.
+          <p className="text-white/70 leading-relaxed mb-4">
+            These services can receive data when you use this website. Each has its own privacy terms:
           </p>
+          <ul className="space-y-3 mb-6">
+            {[
+              "Our hosting provider, which serves the pages and receives your IP address",
+              "support-tv.online and WhatsApp (Meta), when you use an order, chat or contact link",
+              "Google Analytics, only if you accept analytics cookies",
+              "jsDelivr, a content delivery network that supplies the map on our home page and receives your IP address",
+              "The payment service you agree on with us on WhatsApp, if you place an order"
+            ].map((item, idx) => (
+              <li key={idx} className="flex items-start gap-3 text-white/70">
+                <CheckCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">6. Your Rights</h2>
           <p className="text-white/70 leading-relaxed mb-4">
@@ -165,7 +189,7 @@ export default function PrivacyPage() {
               "Deletion: Request deletion of your personal information",
               "Restriction: Request restriction of processing",
               "Portability: Request transfer of your data to another service",
-              "Opt-out: Unsubscribe from marketing communications"
+              "Withdraw consent: Turn analytics cookies off at any time"
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-white/70">
                 <CheckCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
@@ -176,11 +200,11 @@ export default function PrivacyPage() {
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">7. Data Retention</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            We retain your personal information for as long as your account is active or as needed to provide you with our services. 
-            After account termination, we may retain certain information for legal compliance, fraud prevention, and record-keeping purposes.
+            We keep your messages and order details for as long as your plan is active or as needed to provide support.
+            After that, we may keep some information for legal compliance, fraud prevention and record-keeping.
           </p>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">8. Children's Privacy</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">8. Children&apos;s Privacy</h2>
           <p className="text-white/70 leading-relaxed mb-6">
             Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from minors. 
             If you believe a minor has provided us with personal information, please contact us immediately.
@@ -189,7 +213,7 @@ export default function PrivacyPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">9. Changes to This Privacy Policy</h2>
           <p className="text-white/70 leading-relaxed mb-6">
             We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy 
-            on this page and updating the "Last Updated" date. We encourage you to review this policy periodically.
+            on this page and updating the &quot;Last Updated&quot; date. We encourage you to review this policy periodically.
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4">10. Contact Us</h2>
@@ -199,7 +223,7 @@ export default function PrivacyPage() {
           <ul className="space-y-2 mb-8">
             <li className="flex items-center gap-3 text-white/70">
               <Mail className="w-4 h-4 text-yellow-400" />
-              <span>Email: <a href="mailto:privacy@mariniosiptv.vip" className="text-yellow-400 hover:text-yellow-300">privacy@{CONSTANTS.DOMAIN}</a></span>
+              <span>Email: <EmailContact user="privacy" topic="Privacy policy" /></span>
             </li>
           </ul>
         </div>

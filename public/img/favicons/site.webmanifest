@@ -1,11 +1,11 @@
 {
-  "name": "TimerClock",
-  "short_name": "TimerClock",
-  "description": "Free online timer, world clock, alarm, stopwatch and planner",
+  "name": "Marinios IPTV",
+  "short_name": "Marinios IPTV",
+  "description": "Marinios IPTV subscription plans, setup guides and support",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#ef4444",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "/img/favicons/android-chrome-192x192.png",

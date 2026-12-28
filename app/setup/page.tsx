@@ -1,14 +1,16 @@
 'use client';
 
 import { useRef, useState, useEffect, useMemo } from 'react';
+import { whatsappUrl } from '@/lib/contact';
 import { motion, useInView } from 'framer-motion';
 import { CONSTANTS } from '@/lib/seo';
+import { CHANNEL_COUNT, VOD_COUNT } from '@/lib/plans';
 import Image from 'next/image';
 import { 
-  MonitorSmartphone, Tv, Apple, Laptop, Sparkles, Lock, Zap,
+  MonitorSmartphone, Tv, Apple, Laptop, Sparkles, Zap,
   CheckCircle2, PlayCircle, ArrowRight, MessageCircle, Clock, Headphones, 
-  Shield, Star, UserPlus, ShoppingBag, Download, Mail, Cpu, Search,
-  Smartphone as SmartphoneIcon, AlertCircle, X
+  Shield, Star, ShoppingBag, Download, Mail, Cpu, Search,
+  Smartphone as SmartphoneIcon, AlertCircle
 } from 'lucide-react';
 import { FadeIn } from '../components/AnimatedSection';
 import Link from 'next/link';
@@ -23,26 +25,29 @@ const devices = [
   { id: 'pc', name: 'PC / Mac', icon: Laptop, popular: false, steps: 6 },
 ];
 
+// The first step is the same on every device: there is no sign-up or checkout on this website.
+const orderStep = {
+  number: 1,
+  title: 'Order a plan on WhatsApp',
+  description: 'Open the pricing page, choose a duration (3, 6 or 12 months) and 1, 2 or 3 devices, then send the prepared order message on WhatsApp. Once payment is confirmed, we send your login details: Username, Password and Portal URL.',
+  duration: 'Varies',
+  icon: MessageCircle,
+  tip: 'Keep your login details private and save them somewhere safe for future reference.',
+};
+
 const stepData = {
   firestick: {
     title: 'Firestick & Android Box',
     icon: MonitorSmartphone,
     steps: [
-      { 
-        number: 1, 
-        title: 'Create your account', 
-        description: 'The setup journey begins when you create your account with us. Visit our pricing page, select your preferred subscription plan (3, 6, or 12 months), and complete the secure checkout process. After successful payment, you will receive an email within 1-2 minutes containing your unique login credentials including Username, Password, and Portal URL. Make sure to check your spam folder if you do not see it in your inbox.', 
-        duration: '2-3 min', 
-        icon: UserPlus, 
-        tip: 'Use a valid email address that you have access to, as all your account information and credentials will be sent there. Save the email for future reference.' 
-      },
+      orderStep,
       { 
         number: 2, 
         title: 'Enable Unknown Sources', 
-        description: 'From the Firestick home screen, navigate to Settings (gear icon) in the top right corner. Scroll to "My Fire TV" or "Device" depending on your version. Select "Developer Options". If you do not see Developer Options, go to "About" and click on the Fire TV Stick name 7 times to unlock it. Then turn ON "Apps from Unknown Sources" and also enable "ADB Debugging" if available.', 
+        description: 'From the Firestick home screen, navigate to Settings (gear icon) in the top right corner. Scroll to "My Fire TV" or "Device" depending on your version. Select "Developer Options". If you do not see Developer Options, go to "About" and click on the Fire TV Stick name 7 times to unlock it. Then turn ON "Apps from Unknown Sources".', 
         duration: '2 min', 
         icon: Shield, 
-        tip: 'This setting is safe for our service and is required for installing third-party streaming players.' 
+        tip: 'This setting allows apps from outside the Amazon store. Only install apps you trust, and turn it off again afterwards.' 
       },
       { 
         number: 3, 
@@ -50,20 +55,20 @@ const stepData = {
         description: 'On your Firestick home screen, click the search icon (magnifying glass) in the top left corner. Type "Downloader" using the on-screen keyboard. Select the Downloader app with the orange and white icon developed by AFTVnews. Click "Download" or "Get" to install the app. Once installed, launch Downloader and click "Allow" to grant required file permissions.', 
         duration: '3 min', 
         icon: Download, 
-        tip: 'Downloader is the official app used by millions to safely install applications.' 
+        tip: 'Check that the developer is AFTVnews before you install it.' 
       },
       { 
         number: 4, 
-        title: 'Enter Installation Code', 
-        description: `Open the Downloader app. In the URL text field, type the code: 83492. Click "Go". The application will begin downloading automatically. Once the download completes, click "Install", then click "Open".`, 
+        title: 'Install a Player App',
+        description: `Install an IPTV player app that supports Xtream Codes login. Message us on WhatsApp for the current download link for your device, type it into Downloader and click "Go". When the download completes, click "Install", then "Open".`, 
         duration: '2 min', 
         icon: SmartphoneIcon, 
-        tip: 'Make sure you have a stable internet connection before entering the code.' 
+        tip: 'Only use a download link from the app developer or from our support chat.' 
       },
       { 
         number: 5, 
         title: 'Login with Credentials', 
-        description: `Open the installed app. Select "Login with Xtream Codes API". Enter your Portal URL, Username, and Password exactly as provided in your welcome email, then click "Login".`, 
+        description: `Open the installed app. Select "Login with Xtream Codes API". Enter your Portal URL, Username, and Password exactly as we sent them, then click "Login".`, 
         duration: '3 min', 
         icon: Mail, 
         tip: 'Ensure you are using the Xtream Codes method. Credentials are case-sensitive.' 
@@ -71,7 +76,7 @@ const stepData = {
       { 
         number: 6, 
         title: 'Start streaming!', 
-        description: 'Congratulations! Your device is now fully configured. Access 15,000+ live channels and 60,000+ movies in our VOD library with anti-freeze 4K streaming.', 
+        description: 'Your device is ready. Browse live channels, movies and series from the app menu.', 
         duration: 'Done!', 
         icon: PlayCircle, 
         tip: 'Explore all app features including search, favorites, and parental controls.' 
@@ -82,14 +87,7 @@ const stepData = {
     title: 'Smart TV Setup',
     icon: Tv,
     steps: [
-      { 
-        number: 1, 
-        title: 'Create your account', 
-        description: 'Begin by creating your account on our website. Choose your subscription plan and complete payment. Check your email for login credentials including Username, Password, and Portal URL.', 
-        duration: '2-3 min', 
-        icon: UserPlus, 
-        tip: 'Save your welcome email or take a screenshot of your credentials for future reference.' 
-      },
+      orderStep,
       { 
         number: 2, 
         title: 'Open App Store', 
@@ -117,7 +115,7 @@ const stepData = {
       { 
         number: 5, 
         title: 'Login with Credentials', 
-        description: 'Open the player app, select "Login with Xtream Codes API", and enter the Server URL, Username, and Password from your welcome email.', 
+        description: 'Open the player app, select "Login with Xtream Codes API", and enter the Server URL, Username, and Password we sent you.', 
         duration: '3 min', 
         icon: Mail, 
         tip: 'Double-check there are no extra spaces before or after your credentials.' 
@@ -136,21 +134,14 @@ const stepData = {
     title: 'Apple Devices',
     icon: Apple,
     steps: [
-      { 
-        number: 1, 
-        title: 'Create your account', 
-        description: 'Sign up for a subscription plan and complete checkout. Your exclusive login credentials will be delivered to your inbox instantly.', 
-        duration: '2-3 min', 
-        icon: UserPlus, 
-        tip: 'Save your credentials securely so you can connect across your Apple devices.' 
-      },
+      orderStep,
       { 
         number: 2, 
         title: 'Open App Store', 
         description: 'On your iPhone, iPad, or Apple TV, open the App Store and ensure you are signed in with your Apple ID.', 
         duration: '1 min', 
         icon: ShoppingBag, 
-        tip: 'A single account can be configured across mobile and Apple TV devices.' 
+        tip: 'The number of devices that can watch at the same time depends on your plan.' 
       },
       { 
         number: 3, 
@@ -190,14 +181,7 @@ const stepData = {
     title: 'PC & Mac',
     icon: Laptop,
     steps: [
-      { 
-        number: 1, 
-        title: 'Create your account', 
-        description: 'Select your preferred subscription plan from our pricing page and complete payment. Check your inbox for your login credentials and playlist URL.', 
-        duration: '2-3 min', 
-        icon: UserPlus, 
-        tip: 'Save your M3U playlist link for quick loading in desktop media players.' 
-      },
+      orderStep,
       { 
         number: 2, 
         title: 'Download Media Player', 
@@ -217,7 +201,7 @@ const stepData = {
       { 
         number: 4, 
         title: 'Get Your Playlist Link', 
-        description: 'Copy the M3U URL or Xtream Codes login information from your welcome email.', 
+        description: 'Copy the M3U playlist URL. If we only sent you Xtream Codes login details, ask us for the playlist URL on WhatsApp.', 
         duration: '1 min', 
         icon: Mail, 
         tip: 'Keep your personal playlist URL private.' 
@@ -233,7 +217,7 @@ const stepData = {
       { 
         number: 6, 
         title: 'Start streaming!', 
-        description: 'Your computer is ready. Stream 15,000+ live TV channels, sports events, and movies in high definition.', 
+        description: 'Your computer is ready. Open live TV channels, movies and series from your playlist.', 
         duration: 'Done!', 
         icon: Zap, 
         tip: 'Press F in VLC for instant fullscreen playback.' 
@@ -351,25 +335,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
 
 export default function SetupPage() {
   const [activeDevice, setActiveDevice] = useState('firestick');
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const currentData = stepData[activeDevice as keyof typeof stepData];
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-
-  const closeVideo = () => {
-    setIsVideoOpen(false);
-    if (iframeRef.current) {
-      iframeRef.current.src = '';
-    }
-  };
-
-  const openVideo = () => {
-    setIsVideoOpen(true);
-    setTimeout(() => {
-      if (iframeRef.current) {
-        iframeRef.current.src = 'https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0';
-      }
-    }, 100);
-  };
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-950">
@@ -424,12 +390,11 @@ export default function SetupPage() {
 
             {/* Keyword Matched Subtitle */}
             <p className="text-xl text-white/70 font-medium max-w-2xl mx-auto leading-relaxed">
-              Follow our step-by-step <strong>easy setup guide</strong> to install your {CONSTANTS.BRAND_NAME} subscription on Firestick, Smart TV, Android, Apple, and PC to <strong>start streaming</strong> in 5 minutes.
+              Follow our step-by-step <strong>easy setup guide</strong> to install your {CONSTANTS.BRAND_NAME} subscription on Firestick, Smart TV, Android, Apple, and PC and <strong>start streaming</strong>.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mt-8 text-white/40 text-sm">
-              <span className="flex items-center gap-2"><Lock className="w-3.5 h-3.5 text-yellow-400/60" /> Secure Setup</span>
-              <span className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-yellow-400/60" /> 5-Minute Setup</span>
+              <span className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-yellow-400/60" /> 6-Step Setup</span>
               <span className="flex items-center gap-2"><Headphones className="w-3.5 h-3.5 text-yellow-400/60" /> 24/7 Support</span>
             </div>
           </FadeIn>
@@ -497,7 +462,7 @@ export default function SetupPage() {
             </span>
           </h2>
           <p className="text-white/50 text-sm">
-            Follow these setup steps to complete your installation in minutes
+            Follow these steps to complete your installation
           </p>
         </div>
 
@@ -524,7 +489,7 @@ export default function SetupPage() {
           <CheckCircle2 className="w-14 h-14 text-yellow-400 mx-auto mb-4" />
           <p className="text-2xl font-bold text-white mb-3">Setup Complete!</p>
           <p className="text-white/60 text-base max-w-md mx-auto mb-6">
-            You have successfully completed all steps. Start enjoying premium entertainment with access to 15,000+ live channels and 60,000+ VODs.
+            You have successfully completed all steps. You now have access to {CHANNEL_COUNT} live channels and {VOD_COUNT} movies and series.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
@@ -556,14 +521,7 @@ export default function SetupPage() {
               <PlayCircle className="w-8 h-8 text-yellow-400" />
             </div>
             <p className="text-xl font-bold text-white mb-2">Video Tutorial</p>
-            <p className="text-white/50 text-sm mb-4">Watch our step-by-step visual installation tutorial</p>
-            <button 
-              type="button"
-              onClick={openVideo}
-              className="inline-flex items-center gap-2 text-yellow-400 font-medium text-sm hover:gap-3 transition-all cursor-pointer"
-            >
-              Watch Video Tutorial <ArrowRight className="w-4 h-4" />
-            </button>
+            <p className="text-white/50 text-sm mb-4">The video tutorial is currently unavailable. Please follow the written steps above or ask us on WhatsApp.</p>
           </div>
 
           <div className="bg-gradient-to-br from-slate-900/50 to-slate-950/50 border border-white/10 rounded-2xl p-8 text-center hover:border-yellow-400/30 transition-all group">
@@ -571,10 +529,10 @@ export default function SetupPage() {
               <MessageCircle className="w-8 h-8 text-green-500" />
             </div>
             <p className="text-xl font-bold text-white mb-2">24/7 Live Support</p>
-            <p className="text-white/50 text-sm mb-4">Get instant setup assistance from our technical support team</p>
+            <p className="text-white/50 text-sm mb-4">Get setup help from our support team on WhatsApp</p>
 
             <a 
-              href="https://live-support.netlify.app/?text=Hello%2C%20I%20need%20help%20with%20setup"
+              href={whatsappUrl('Hello, I need help with setup.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-green-500 font-medium text-sm hover:gap-3 transition-all cursor-pointer"
@@ -590,41 +548,6 @@ export default function SetupPage() {
       <div className="max-w-4xl mx-auto px-4 mb-16">
         <SocialShareBar />
       </div>
-
-      {/* Video Modal */}
-      {isVideoOpen && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              closeVideo();
-            }
-          }}
-        >
-          <div className="relative w-full max-w-4xl mx-4">
-            <button 
-              type="button"
-              onClick={closeVideo}
-              className="absolute -top-12 right-0 text-white/60 hover:text-yellow-400 transition-colors cursor-pointer flex items-center gap-2 text-sm z-10"
-            >
-              <X className="w-5 h-5" /> Close Video
-            </button>
-            
-            <div className="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-2xl border border-yellow-400/30 bg-black">
-              <iframe
-                ref={iframeRef}
-                className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0&modestbranding=1"
-                title={`${CONSTANTS.BRAND_NAME} Setup Guide`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* FAQ Section */}
       <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-24">

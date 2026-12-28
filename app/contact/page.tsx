@@ -1,172 +1,113 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { FadeIn } from '../components/AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
+import { EMAIL_AVAILABLE, EMAIL_DOMAIN, whatsappUrl } from '@/lib/contact';
 import { 
   Mail, 
   User, 
   MessageSquare, 
   Send, 
-  CheckCircle2, 
   AlertCircle,
-  Phone,
   MapPin,
   Clock,
   ArrowRight,
-  Check,
-  X,
   Sparkles,
-  Award,
   Headphones,
   Zap,
   ShieldCheck,
-  Users,
   LifeBuoy
 } from 'lucide-react';
 import Link from 'next/link';
 
-// Toast/Notification Component
-const Toast = ({ message, type, onClose }: { message: string; type: 'success' | 'error'; onClose: () => void }) => {
-  useEffect(() => {
-    const timer = setTimeout(onClose, 5000);
-    return () => clearTimeout(timer);
-  }, [onClose]);
+const SUBJECTS = [
+  { value: 'general', label: 'General Inquiry' },
+  { value: 'setup', label: 'Setup Assistance' },
+  { value: 'pricing', label: 'Pricing Questions' },
+  { value: 'technical', label: 'Technical Support' },
+  { value: 'billing', label: 'Billing & Payments' },
+  { value: 'feedback', label: 'Feedback & Suggestions' },
+];
 
-  return (
-    <div className="fixed top-24 right-4 z-50 max-w-md w-full animate-slide-in">
-      <div className={`rounded-2xl p-6 shadow-2xl border backdrop-blur-xl ${
-        type === 'success' 
-          ? 'bg-green-500/10 border-green-500/30' 
-          : 'bg-red-500/10 border-red-500/30'
-      }`}>
-        <div className="flex items-start gap-4">
-          <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
-            type === 'success' ? 'bg-green-500/20' : 'bg-red-500/20'
-          }`}>
-            {type === 'success' ? (
-              <Check className="w-5 h-5 text-green-400" />
-            ) : (
-              <AlertCircle className="w-5 h-5 text-red-400" />
-            )}
-          </div>
-          <div className="flex-1">
-            <p className="text-white font-medium">{message}</p>
-          </div>
-          <button 
-            onClick={onClose}
-            className="flex-shrink-0 text-white/40 hover:text-white transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+const LIMITS = { name: 80, email: 120, message: 1000 };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Success Popup Modal
-const SuccessPopup = ({ onClose }: { onClose: () => void }) => {
+type FormData = { name: string; email: string; subject: string; message: string };
+type FormErrors = Partial<Record<keyof FormData, string>>;
+
+function validate(data: FormData): FormErrors {
+  const errors: FormErrors = {};
+  if (!data.name.trim()) errors.name = 'Please enter your name.';
+  if (!EMAIL_PATTERN.test(data.email.trim())) errors.email = 'Please enter a valid email address.';
+  if (!SUBJECTS.some((s) => s.value === data.subject)) errors.subject = 'Please select a subject.';
+  if (!data.message.trim()) errors.message = 'Please write your message.';
+  return errors;
+}
+
+function buildContactMessage(data: FormData): string {
+  const subject = SUBJECTS.find((s) => s.value === data.subject)?.label;
+  return [
+    `Hello, I am contacting ${CONSTANTS.BRAND_NAME} support.`,
+    `Name: ${data.name.trim()}`,
+    `Email: ${data.email.trim()}`,
+    `Subject: ${subject}`,
+    `Message: ${data.message.trim()}`,
+  ].join('\n');
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="bg-slate-900 border border-yellow-400/30 rounded-3xl p-8 md:p-12 max-w-md w-full mx-4 shadow-2xl text-center animate-scale-up">
-        {/* Success Icon */}
-        <div className="w-24 h-24 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
-          <div className="w-16 h-16 rounded-full bg-green-500/30 flex items-center justify-center">
-            <CheckCircle2 className="w-10 h-10 text-green-400" />
-          </div>
-        </div>
-        
-        <h3 className="text-2xl md:text-3xl font-black text-white mb-3">
-          Message Sent Successfully!
-        </h3>
-        
-        <p className="text-white/60 text-sm leading-relaxed mb-6">
-          Thank you for reaching out to {CONSTANTS.FOCUS_KEYWORD}. Our support team will get back to you within 24 hours.
-        </p>
-        
-        <div className="bg-white/5 rounded-xl p-4 mb-6 text-left">
-          <p className="text-white/40 text-xs uppercase tracking-wider font-bold mb-2">What happens next?</p>
-          <ul className="space-y-2 text-sm text-white/60">
-            <li className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-400" />
-              We'll review your message
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-400" />
-              You'll receive a confirmation email
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-400" />
-              Our team will respond within 24 hours
-            </li>
-          </ul>
-        </div>
-        
-        <button
-          onClick={onClose}
-          className="w-full py-3 rounded-full bg-yellow-400 text-slate-950 font-black text-sm uppercase tracking-widest hover:bg-yellow-300 transition-all"
-        >
-          Got It
-        </button>
-      </div>
-    </div>
+    <p id={id} className="mt-2 flex items-center gap-2 text-sm text-red-400">
+      <AlertCircle className="w-4 h-4 flex-shrink-0" />
+      {message}
+    </p>
   );
-};
+}
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
-  
-  const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
-  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
+  const [errors, setErrors] = useState<FormErrors>({});
+  // The WhatsApp link for the last valid submission. Cleared when the form is edited.
+  const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setErrors(prev => ({ ...prev, [name]: undefined }));
+    setPreparedUrl(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+    if (preparedUrl) return;
 
-    // Simulate API call
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Success
-      setShowSuccessPopup(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setToast({ message: 'Message sent successfully!', type: 'success' });
-    } catch (error) {
-      setToast({ message: 'Failed to send message. Please try again.', type: 'error' });
-    } finally {
-      setLoading(false);
+    const nextErrors = validate(formData);
+    setErrors(nextErrors);
+    const firstInvalid = Object.keys(nextErrors)[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
     }
+
+    const url = whatsappUrl(buildContactMessage(formData));
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setPreparedUrl(url);
   };
+
+  const fieldProps = (field: keyof FormData) => ({
+    'aria-invalid': Boolean(errors[field]),
+    'aria-describedby': errors[field] ? `${field}-error` : undefined,
+  });
 
   return (
     <div className="min-h-screen bg-slate-950 pt-32 pb-16">
-      {/* Toast Notification */}
-      {toast && (
-        <Toast 
-          message={toast.message} 
-          type={toast.type} 
-          onClose={() => setToast(null)} 
-        />
-      )}
-
-      {/* Success Popup */}
-      {showSuccessPopup && (
-        <SuccessPopup onClose={() => setShowSuccessPopup(false)} />
-      )}
-
       {/* Hero Section */}
       <section className="relative px-6 pb-16 md:pb-24 overflow-hidden">
         {/* Background Glow */}
@@ -202,9 +143,16 @@ export default function ContactPage() {
             <FadeIn>
               <div className="bg-gradient-to-br from-slate-900/80 to-slate-950/80 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 shadow-xl">
                 <h2 className="text-2xl md:text-3xl font-black text-white mb-2">Send us a Message</h2>
-                <p className="text-white/50 text-sm mb-6">Fill out the form below and we'll get back to you as soon as possible.</p>
+                <p className="text-white/50 text-sm mb-4">Fill out the form below to prepare a WhatsApp message to our team.</p>
+                <div className="mb-6 flex items-start gap-3 rounded-xl border border-yellow-400/30 bg-yellow-400/10 p-4">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-yellow-400" />
+                  <p className="text-sm text-white/70">
+                    Online message sending is currently unavailable on this website. The button below opens WhatsApp with your message filled in, and we only receive it after you press Send there. The link passes through support-tv.online, as explained in our{' '}
+                    <Link href="/privacy#whatsapp" className="text-yellow-400 underline">Privacy Policy</Link>.
+                  </p>
+                </div>
                 
-                <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-white/70 mb-2">
@@ -219,10 +167,13 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={handleChange}
                         required
+                        maxLength={LIMITS.name}
+                        {...fieldProps('name')}
                         className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400/20 transition-all outline-none"
                         placeholder="John Doe"
                       />
                     </div>
+                    <FieldError id="name-error" message={errors.name} />
                   </div>
                   
                   {/* Email */}
@@ -239,10 +190,13 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         required
+                        maxLength={LIMITS.email}
+                        {...fieldProps('email')}
                         className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400/20 transition-all outline-none"
                         placeholder="john@example.com"
                       />
                     </div>
+                    <FieldError id="email-error" message={errors.email} />
                   </div>
                   
                   {/* Subject */}
@@ -258,17 +212,18 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
+                        {...fieldProps('subject')}
                         className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400/20 transition-all outline-none appearance-none"
                       >
                         <option value="" className="bg-slate-900">Select a subject...</option>
-                        <option value="general" className="bg-slate-900">General Inquiry</option>
-                        <option value="setup" className="bg-slate-900">Setup Assistance</option>
-                        <option value="pricing" className="bg-slate-900">Pricing Questions</option>
-                        <option value="technical" className="bg-slate-900">Technical Support</option>
-                        <option value="billing" className="bg-slate-900">Billing & Payments</option>
-                        <option value="feedback" className="bg-slate-900">Feedback & Suggestions</option>
+                        {SUBJECTS.map((subject) => (
+                          <option key={subject.value} value={subject.value} className="bg-slate-900">
+                            {subject.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
+                    <FieldError id="subject-error" message={errors.subject} />
                   </div>
                   
                   {/* Message */}
@@ -283,38 +238,44 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={handleChange}
                         required
+                        maxLength={LIMITS.message}
+                        {...fieldProps('message')}
                         rows={5}
                         className="w-full pl-4 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400/20 transition-all outline-none resize-none"
                         placeholder="Write your message here..."
                       />
                     </div>
+                    <FieldError id="message-error" message={errors.message} />
                   </div>
                   
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={Boolean(preparedUrl)}
                     className={`w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-950 font-black text-sm uppercase tracking-widest transition-all flex items-center justify-center gap-3 ${
-                      loading 
-                        ? 'opacity-70 cursor-not-allowed' 
+                      preparedUrl
+                        ? 'opacity-70 cursor-not-allowed'
                         : 'hover:from-yellow-400 hover:to-yellow-500 hover:scale-[1.02] shadow-[0_0_30px_rgba(250,204,21,0.2)]'
                     }`}
                   >
-                    {loading ? (
-                      <>
-                        <svg className="animate-spin h-5 w-5 text-slate-950" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5" />
-                        Send Message
-                      </>
-                    )}
+                    <Send className="w-5 h-5" />
+                    Continue on WhatsApp
                   </button>
+
+                  <div role="status">
+                    {preparedUrl && (
+                      <div className="rounded-xl border border-yellow-400/30 bg-white/5 p-4 text-sm text-white/70">
+                        <p className="font-bold text-white">Your message has not been sent yet.</p>
+                        <p className="mt-1">Press Send in the WhatsApp tab that opened.</p>
+                        <p className="mt-1">
+                          No tab opened?{' '}
+                          <a href={preparedUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-yellow-400 underline">
+                            Open WhatsApp
+                          </a>
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </form>
               </div>
             </FadeIn>
@@ -333,22 +294,13 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-white/40 text-xs uppercase tracking-wider font-bold">Email</p>
-                    <a href="mailto:support@mariniosiptv.vip" className="text-white hover:text-yellow-400 transition-colors text-sm">
-                      support@mariniosiptv.vip
-                    </a>
-                  </div>
-                </div>
-                
-                {/* Phone */}
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-yellow-400" />
-                  </div>
-                  <div>
-                    <p className="text-white/40 text-xs uppercase tracking-wider font-bold">Phone</p>
-                    <a href="tel:+1234567890" className="text-white hover:text-yellow-400 transition-colors text-sm">
-                      +1 (234) 567-890
-                    </a>
+                    {EMAIL_AVAILABLE ? (
+                      <a href={`mailto:support@${EMAIL_DOMAIN}`} className="text-white hover:text-yellow-400 transition-colors text-sm">
+                        support@{EMAIL_DOMAIN}
+                      </a>
+                    ) : (
+                      <p className="text-white text-sm">Temporarily unavailable</p>
+                    )}
                   </div>
                 </div>
                 
@@ -358,11 +310,16 @@ export default function ContactPage() {
                     <MessageSquare className="w-6 h-6 text-yellow-400" />
                   </div>
                   <div>
-                    <p className="text-white/40 text-xs uppercase tracking-wider font-bold">Live Chat</p>
+                    <p className="text-white/40 text-xs uppercase tracking-wider font-bold">WhatsApp Chat</p>
                     <p className="text-white text-sm">Available 24/7</p>
-                    <button className="text-yellow-400 text-sm hover:text-yellow-300 transition-colors font-medium mt-1">
+                    <a
+                      href={whatsappUrl('Hello, I have a question.')}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="inline-block text-yellow-400 text-sm hover:text-yellow-300 transition-colors font-medium mt-1"
+                    >
                       Start Chat
-                    </button>
+                    </a>
                   </div>
                 </div>
                 
@@ -379,23 +336,23 @@ export default function ContactPage() {
                 
                 {/* Trust Badges */}
                 <div className="pt-6 border-t border-white/10">
-                  <p className="text-white/40 text-xs uppercase tracking-wider font-bold mb-4">Trusted Service</p>
+                  <p className="text-white/40 text-xs uppercase tracking-wider font-bold mb-4">Support</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-white/5 rounded-xl p-3 text-center">
                       <Headphones className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
                       <p className="text-white/50 text-[10px] uppercase font-bold">24/7 Support</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
-                      <ShieldCheck className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">Secure</p>
+                      <LifeBuoy className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
+                      <p className="text-white/50 text-[10px] uppercase font-bold">Setup Help</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
                       <Zap className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">Fast Response</p>
+                      <p className="text-white/50 text-[10px] uppercase font-bold">Reply Within 24h</p>
                     </div>
                     <div className="bg-white/5 rounded-xl p-3 text-center">
-                      <Users className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                      <p className="text-white/50 text-[10px] uppercase font-bold">20K+ Users</p>
+                      <MessageSquare className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
+                      <p className="text-white/50 text-[10px] uppercase font-bold">WhatsApp Chat</p>
                     </div>
                   </div>
                 </div>
@@ -421,22 +378,22 @@ export default function ContactPage() {
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
                   <Zap className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Fast Response</h4>
+                <h4 className="text-white font-bold text-sm">Response Time</h4>
                 <p className="text-white/40 text-xs">Within 24 hours</p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
                   <ShieldCheck className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Secure</h4>
-                <p className="text-white/40 text-xs">Encrypted communication</p>
+                <h4 className="text-white font-bold text-sm">Your Data</h4>
+                <p className="text-white/40 text-xs">See our <Link href="/privacy" className="underline hover:text-yellow-400">Privacy Policy</Link></p>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mx-auto mb-3">
-                  <Award className="w-6 h-6 text-yellow-400" />
+                  <MessageSquare className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-white font-bold text-sm">Trusted</h4>
-                <p className="text-white/40 text-xs">#1 Rated IPTV Service</p>
+                <h4 className="text-white font-bold text-sm">WhatsApp</h4>
+                <p className="text-white/40 text-xs">Orders and support in one chat</p>
               </div>
             </div>
           </div>
@@ -459,11 +416,11 @@ export default function ContactPage() {
           {[
             {
               q: "How do I contact support?",
-              a: "You can reach us via email at support@mariniosiptv.vip, through our live chat, or by submitting the contact form above."
+              a: "You can reach us on WhatsApp, either with the Start Chat link or with the form above."
             },
             {
               q: "How long does it take to get a response?",
-              a: "Our support team typically responds within 24 hours. For urgent issues, we recommend using our live chat for immediate assistance."
+              a: "Our support team typically responds within 24 hours. For urgent issues, we recommend messaging us on WhatsApp."
             },
             {
               q: "Do you offer technical support?",
@@ -471,7 +428,7 @@ export default function ContactPage() {
             },
             {
               q: "Is there a phone number I can call?",
-              a: "Yes, you can reach us at +1 (234) 567-890 during business hours for urgent inquiries."
+              a: "No phone number is currently listed. Please contact us on WhatsApp."
             }
           ].map((faq, idx) => (
             <div key={idx} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:border-yellow-400/30 transition-all">
@@ -481,52 +438,6 @@ export default function ContactPage() {
           ))}
         </div>
       </section>
-
-      {/* CSS Animations */}
-      <style jsx global>{`
-        @keyframes slide-in {
-          from {
-            transform: translateX(100%);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0);
-            opacity: 1;
-          }
-        }
-        
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        
-        @keyframes scale-up {
-          from {
-            transform: scale(0.9);
-            opacity: 0;
-          }
-          to {
-            transform: scale(1);
-            opacity: 1;
-          }
-        }
-        
-        .animate-slide-in {
-          animation: slide-in 0.4s ease-out;
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 0.3s ease-out;
-        }
-        
-        .animate-scale-up {
-          animation: scale-up 0.4s ease-out;
-        }
-      `}</style>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, SHARE_IMAGE } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${CONSTANTS.DOMAIN}`),
-  title: `Easy Setup Guide 2026 | ${CONSTANTS.BRAND_NAME}`,
-  description: `Step-by-step setup guide for Firestick, Smart TV, Android, iOS, Apple TV, PC & Mac with ${CONSTANTS.BRAND_NAME}. Start streaming in 5 minutes.`,
+  title: 'Easy Setup Guide 2026',
+  description: `Step-by-step setup guide for Firestick, Smart TV, Android, iOS, Apple TV, PC & Mac with ${CONSTANTS.BRAND_NAME}. Log in and start streaming.`,
   keywords: [
     `${CONSTANTS.FOCUS_KEYWORD} setup`,
     `${CONSTANTS.FOCUS_KEYWORD} guide`,
@@ -23,16 +23,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `Easy Setup Guide 2026 | ${CONSTANTS.BRAND_NAME}`,
-    description: `Install ${CONSTANTS.BRAND_NAME} on Firestick, Smart TV, Android, iOS, Apple TV, PC, and Mac in 5 minutes.`,
+    description: `Install ${CONSTANTS.BRAND_NAME} on Firestick, Smart TV, Android, iOS, Apple TV, PC, and Mac.`,
     url: `https://${CONSTANTS.DOMAIN}/setup`,
     siteName: CONSTANTS.BRAND_NAME,
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-        width: 1200,
-        height: 630,
+        ...SHARE_IMAGE,
         alt: `${CONSTANTS.BRAND_NAME} Setup Guide`,
       },
     ],
@@ -40,10 +38,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `Easy Setup Guide 2026 | ${CONSTANTS.BRAND_NAME}`,
-    description: `Step-by-step installation tutorial for all devices. Quick 5-minute setup.`,
+    description: `Step-by-step installation tutorial for all supported devices.`,
     images: [`https://${CONSTANTS.DOMAIN}/img/structer.png`],
-    creator: `@${CONSTANTS.BRAND_NAME}`,
-    site: `@${CONSTANTS.BRAND_NAME}`,
   },
   robots: {
     index: true,
@@ -58,7 +54,7 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD HowTo Schema
+// JSON-LD HowTo Schema. Mirrors the Firestick steps shown first on the page.
 const HowToSchema = () => (
   <script
     type="application/ld+json"
@@ -68,20 +64,14 @@ const HowToSchema = () => (
       __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "HowTo",
-        "name": `How to Setup ${CONSTANTS.BRAND_NAME} on Any Device`,
-        "description": `Complete step-by-step installation guide for ${CONSTANTS.BRAND_NAME} on all supported devices.`,
-        "totalTime": "PT5M",
-        "estimatedCost": {
-          "@type": "MonetaryAmount",
-          "currency": "USD",
-          "value": "7.08"
-        },
+        "name": `How to Set Up ${CONSTANTS.BRAND_NAME} on Firestick and Android`,
+        "description": `Installation steps for ${CONSTANTS.BRAND_NAME} on Firestick and Android devices.`,
         "image": `https://${CONSTANTS.DOMAIN}/img/structer.png`,
         "step": [
           {
             "@type": "HowToStep",
-            "name": `Create Your Account`,
-            "text": `Sign up and choose your subscription plan. Receive login credentials via email.`,
+            "name": `Order a Plan on WhatsApp`,
+            "text": `Choose a plan on the pricing page and send the prepared order message on WhatsApp. Login details are sent after payment is confirmed.`,
             "position": 1
           },
           {
@@ -93,13 +83,13 @@ const HowToSchema = () => (
           {
             "@type": "HowToStep",
             "name": "Install Downloader App",
-            "text": "Search for Downloader in your device app store and install it.",
+            "text": "Search for Downloader by AFTVnews in your device app store and install it.",
             "position": 3
           },
           {
             "@type": "HowToStep",
-            "name": `Download and Install App`,
-            "text": "Open Downloader, enter the setup code 83492, and install the streaming app.",
+            "name": `Install a Player App`,
+            "text": "Install an IPTV player app that supports Xtream Codes login. Support on WhatsApp can confirm the current download link for your device.",
             "position": 4
           },
           {
@@ -112,52 +102,11 @@ const HowToSchema = () => (
         "supply": [
           "Streaming device or Smart TV",
           "Stable internet connection",
-          `Active ${CONSTANTS.BRAND_NAME} account`
+          `Active ${CONSTANTS.BRAND_NAME} subscription`
         ],
         "tool": [
           "Downloader application",
           "Media player app"
-        ]
-      })
-    }}
-  />
-);
-
-// JSON-LD FAQ Schema
-const SetupFAQSchema = () => (
-  <script
-    type="application/ld+json"
-    id="setup-faq-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": `What devices are compatible with ${CONSTANTS.BRAND_NAME}?`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `${CONSTANTS.BRAND_NAME} works on Firestick, Android TV, Smart TVs (Samsung, LG, Sony), iOS devices (iPhone, iPad, Apple TV), Windows PC, Mac, and MAG boxes.`
-            }
-          },
-          {
-            "@type": "Question",
-            "name": `How long does the setup take?`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `Setup takes approximately 5 minutes from start to finish, including app installation and login.`
-            }
-          },
-          {
-            "@type": "Question",
-            "name": `Do I need a VPN?`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `A VPN is optional. Our anti-freeze and optimized routing provide stable streaming directly on standard broadband connections.`
-            }
-          }
         ]
       })
     }}
@@ -193,25 +142,6 @@ const BreadcrumbSchema = () => (
   />
 );
 
-// JSON-LD Organization Schema
-const OrganizationSchema = () => (
-  <script
-    type="application/ld+json"
-    id="organization-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": CONSTANTS.BRAND_NAME,
-        "alternateName": CONSTANTS.FOCUS_KEYWORD,
-        "url": `https://${CONSTANTS.DOMAIN}`,
-        "logo": `https://${CONSTANTS.DOMAIN}/img/structer.png`,
-      })
-    }}
-  />
-);
-
 export default function SetupLayout({
   children,
 }: {
@@ -219,9 +149,7 @@ export default function SetupLayout({
 }) {
   return (
     <>
-      <OrganizationSchema />
       <HowToSchema />
-      <SetupFAQSchema />
       <BreadcrumbSchema />
       {children}
     </>

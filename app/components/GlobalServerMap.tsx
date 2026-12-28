@@ -1,7 +1,7 @@
 'use client';
 
 import { FadeIn } from './AnimatedSection';
-import { Cloud, Server, MapPin, Wifi } from 'lucide-react';
+import { MapPin, Wifi } from 'lucide-react';
 import { CONSTANTS } from '@/lib/seo';
 import {
   ComposableMap,
@@ -10,29 +10,29 @@ import {
   Marker,
   Line,
 } from 'react-simple-maps';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useMounted } from '@/hooks/use-mounted';
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
 
 const serverMarkers: {
   name: string;
   coordinates: [number, number];
-  servers: number;
 }[] = [
-  { name: 'USA', coordinates: [-100, 40], servers: 32 },
-  { name: 'Canada', coordinates: [-95, 55], servers: 22 },
-  { name: 'Brazil', coordinates: [-55, -15], servers: 18 },
-  { name: 'United Kingdom', coordinates: [-2, 54], servers: 28 },
-  { name: 'Germany', coordinates: [10, 51], servers: 20 },
-  { name: 'France', coordinates: [2, 46], servers: 18 },
-  { name: 'Spain', coordinates: [-4, 40], servers: 14 },
-  { name: 'Italy', coordinates: [12, 43], servers: 14 },
-  { name: 'South Africa', coordinates: [24, -30], servers: 12 },
-  { name: 'UAE', coordinates: [54, 24], servers: 10 },
-  { name: 'India', coordinates: [78, 22], servers: 15 },
-  { name: 'Japan', coordinates: [138, 36], servers: 24 },
-  { name: 'Singapore', coordinates: [104, 1.5], servers: 16 },
-  { name: 'Australia', coordinates: [133, -25], servers: 16 },
+  { name: 'USA', coordinates: [-100, 40] },
+  { name: 'Canada', coordinates: [-95, 55] },
+  { name: 'Brazil', coordinates: [-55, -15] },
+  { name: 'United Kingdom', coordinates: [-2, 54] },
+  { name: 'Germany', coordinates: [10, 51] },
+  { name: 'France', coordinates: [2, 46] },
+  { name: 'Spain', coordinates: [-4, 40] },
+  { name: 'Italy', coordinates: [12, 43] },
+  { name: 'South Africa', coordinates: [24, -30] },
+  { name: 'UAE', coordinates: [54, 24] },
+  { name: 'India', coordinates: [78, 22] },
+  { name: 'Japan', coordinates: [138, 36] },
+  { name: 'Singapore', coordinates: [104, 1.5] },
+  { name: 'Australia', coordinates: [133, -25] },
 ];
 
 const hub: [number, number] = [10, 45];
@@ -40,11 +40,7 @@ const hub: [number, number] = [10, 45];
 export default function GlobalServerMap() {
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
   const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   if (!mounted) {
     return (
@@ -57,9 +53,9 @@ export default function GlobalServerMap() {
               Worldwide IPTV Network
             </div>
             <p className="text-3xl font-black uppercase leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              Global Coverage In
+              Watch From
               <span className="block bg-gradient-to-r from-yellow-300 via-yellow-500 to-amber-600 bg-clip-text text-transparent">
-                100+ Countries
+                Around the World
               </span>
             </p>
           </div>
@@ -96,15 +92,14 @@ export default function GlobalServerMap() {
           </div>
 
           <p className="text-3xl font-black uppercase leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-            Global Coverage In
+            Watch From
             <span className="block bg-gradient-to-r from-yellow-300 via-yellow-500 to-amber-600 bg-clip-text text-transparent">
-              100+ Countries
+              Around the World
             </span>
           </p>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base md:text-lg">
-            Enjoy stable {CONSTANTS.FOCUS_KEYWORD} streaming with premium worldwide servers built for live TV,
-            movies, sports, and series without buffering.
+            Watch {CONSTANTS.FOCUS_KEYWORD} at home or while travelling, on live TV, movies and series.
           </p>
         </div>
 
@@ -271,7 +266,7 @@ export default function GlobalServerMap() {
                         />
                         <text
                           x="45"
-                          y="11"
+                          y="16"
                           textAnchor="middle"
                           fill="#facc15"
                           fontSize="8"
@@ -279,16 +274,7 @@ export default function GlobalServerMap() {
                         >
                           {marker.name}
                         </text>
-                        <text
-                          x="45"
-                          y="21"
-                          textAnchor="middle"
-                          fill="#ffffff"
-                          fillOpacity="0.65"
-                          fontSize="7"
-                        >
-                          {marker.servers} servers
-                        </text>
+
                       </g>
                     )}
                   </g>

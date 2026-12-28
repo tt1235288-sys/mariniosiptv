@@ -1,7 +1,10 @@
 allowBuilds:
-  '@google/genai': false
   '@tailwindcss/oxide': false
-  protobufjs: false
-  re2: false
   sharp: false
   unrs-resolver: false
+# Security patches for sub-dependencies (Phase 2B). Each stays within the same major version.
+# Remove an entry once the parent package requires a patched version itself.
+overrides:
+  'postcss@<8.5.23': ^8.5.23
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  'browserslist@<4.28.7': ^4.28.7
